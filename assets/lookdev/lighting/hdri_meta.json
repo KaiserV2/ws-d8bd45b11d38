@@ -1,0 +1,147 @@
+{
+ "clear_pacific": {
+  "source": "kloofendal_48d_partly_cloudy_puresky",
+  "source_url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "license": "CC0 1.0",
+  "sun": {
+   "dir_three": [
+    0.55474,
+    0.74147,
+    0.37748
+   ],
+   "elevation_deg": 47.86,
+   "azimuth_phi_deg": 34.23,
+   "E_normal_rgb": [
+    4.563655016184451,
+    4.597362927883124,
+    4.200779853170921
+   ],
+   "E_normal_lum": 4.561563327861765,
+   "colour_linear": [
+    0.9927,
+    1.0,
+    0.9137
+   ]
+  },
+  "E_sky_horizontal_lum": 1.4447469444362324,
+  "horizon_linear": [
+   0.425203659955193,
+   0.45781700751360727,
+   0.5535597801208496
+  ],
+  "zenith_linear": [
+   0.4386271635691325,
+   0.4814794607329787,
+   0.626482507638764
+  ],
+  "sun_to_sky_ratio": 2.3411947351327176,
+  "files": {
+   "desktop": "hdri/clear_pacific_desktop.hdr",
+   "mobile": "hdri/clear_pacific_mobile.hdr"
+  }
+ },
+ "tokyo_bay_haze": {
+  "source": "kloofendal_misty_morning_puresky",
+  "source_url": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
+  "license": "CC0 1.0",
+  "glow_dir_three": [
+   0.53736,
+   0.6901,
+   0.48478
+  ],
+  "sun": null,
+  "E_sky_horizontal_lum": 3.805341995885546,
+  "horizon_linear": [
+   0.7924240056206199,
+   0.7844192280488855,
+   0.8202342145583209
+  ],
+  "zenith_linear": [
+   0.9868539007086503,
+   1.157986239383095,
+   1.47062283231501
+  ],
+  "files": {
+   "desktop": "hdri/tokyo_bay_haze_desktop.hdr",
+   "mobile": "hdri/tokyo_bay_haze_mobile.hdr"
+  }
+ },
+ "overcast": {
+  "source": "kloofendal_overcast_puresky",
+  "source_url": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+  "license": "CC0 1.0",
+  "glow_dir_three": [
+   0.77892,
+   0.38622,
+   0.49408
+  ],
+  "sun": null,
+  "E_sky_horizontal_lum": 4.034234423786795,
+  "horizon_linear": [
+   0.6484734591315774,
+   0.6815400123596191,
+   0.7529491817249971
+  ],
+  "zenith_linear": [
+   0.8481621825904176,
+   1.0018466982925147,
+   1.2867466775994552
+  ],
+  "files": {
+   "desktop": "hdri/overcast_desktop.hdr",
+   "mobile": "hdri/overcast_mobile.hdr"
+  }
+ },
+ "dusk": {
+  "source": "qwantani_dusk_2_puresky",
+  "source_url": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+  "license": "CC0 1.0",
+  "glow_dir_three": [
+   0.82169,
+   0.20936,
+   0.53009
+  ],
+  "sun": null,
+  "E_sky_horizontal_lum": 3.5445213393679436,
+  "horizon_linear": [
+   0.9374772941364962,
+   0.6520231751834645,
+   0.8095877030316521
+  ],
+  "zenith_linear": [
+   0.5430726754037958,
+   0.6377114915011222,
+   1.1365493473253752
+  ],
+  "files": {
+   "desktop": "hdri/dusk_desktop.hdr",
+   "mobile": "hdri/dusk_mobile.hdr"
+  }
+ },
+ "night": {
+  "source": "qwantani_night_puresky",
+  "source_url": "https://polyhaven.com/a/qwantani_night_puresky",
+  "license": "CC0 1.0",
+  "glow_dir_three": [
+   -0.02086,
+   0.9948,
+   0.09967
+  ],
+  "sun": null,
+  "E_sky_horizontal_lum": 1.714882907345619,
+  "horizon_linear": [
+   0.5195489871673046,
+   0.548104759775211,
+   0.5066376609086602
+  ],
+  "zenith_linear": [
+   0.47571101105004027,
+   0.43721642828824225,
+   0.44486319391351
+  ],
+  "files": {
+   "desktop": "hdri/night_desktop.hdr",
+   "mobile": "hdri/night_mobile.hdr"
+  }
+ }
+}

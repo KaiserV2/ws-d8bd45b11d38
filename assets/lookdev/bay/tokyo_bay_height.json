@@ -1,0 +1,12 @@
+{
+ "lat0": 35.3547,
+ "lon0": 139.76,
+ "size_m": 90000.0,
+ "res": 512,
+ "encoding": "h_m = (R*256+G)/2 - 200",
+ "row0": "north",
+ "col0": "west",
+ "source": "AWS Open Data terrain tiles (terrarium, z10): SRTM / GMTED2010 / ETOPO1 for this area = public domain (NASA/USGS/NOAA). Modern topography: post-1945 landfill along Yokohama/Tokyo/Chiba shores is present (\u63a8\u6d4b correction: none).",
+ "max_h": 848.2226006109536,
+ "land_frac": 0.616058349609375
+}

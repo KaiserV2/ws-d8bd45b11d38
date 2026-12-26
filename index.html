@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0a0e13">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/ui/icon-32.png">
+<link rel="apple-touch-icon" href="assets/ui/icon-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>密苏里号 · 全船测试版</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" as="script" href="game.082deb4f.js">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#e8edf2;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border:1px solid #9fb0c0;border-bottom-width:3px;border-radius:5px;background:#1d2833;color:#fff;font-family:inherit;font-size:.9em;text-align:center}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;opacity:1;transition:opacity .6s ease;background:#0a0e13 url(assets/ui/loader.jpg) center 35%/cover no-repeat}
+#start::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,13,.55),rgba(6,9,13,.72) 55%,rgba(4,6,9,.92));pointer-events:none}
+#start.gone{opacity:0;pointer-events:none}
+#start .card{position:relative}
+#start .date{font-size:20px;letter-spacing:3px;color:#e9d9b0;margin:2px 0 14px}
+#ld{margin:16px 0 4px}
+#ld-track{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+#ld-fill{height:100%;width:100%;background:linear-gradient(90deg,#b98a2e,#f0c060);transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear}
+#ld-txt{display:flex;justify-content:space-between;font-size:13px;color:#c9d4de;margin-top:6px;font-variant-numeric:tabular-nums}
+#start.ready #ld-fill{background:linear-gradient(90deg,#6fa35a,#a6d46c)}
+#start button[disabled]{background:#5a5140;color:#cfc6b0;cursor:progress}
+#start .credit{margin-top:12px;font-size:11px;color:rgba(200,212,222,.55)}
+#start .card{background:rgba(12,18,25,.8);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#zload{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(10,15,20,.72);color:#dfe6ec;font-size:13px;padding:5px 12px;border-radius:14px;z-index:9;display:none;pointer-events:none}
+#zload.on{display:block}
+#start .card{max-width:760px;padding:34px 40px;background:rgba(12,18,25,.8);border:1px solid #3c5164;border-radius:14px;box-shadow:0 10px 50px #000}
+#start h1{margin:0 0 4px;font-size:30px;letter-spacing:2px}
+#start .sub{color:#9fb6c9;margin-bottom:18px}
+#start .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;font-size:15px;margin:14px 0}
+#start .note{font-size:13px;color:#a9b5bf;line-height:1.6;margin-top:10px}
+#start button{margin-top:18px;font-size:20px;padding:12px 40px;border-radius:10px;border:none;background:#d9a43a;color:#1a1308;font-weight:bold;cursor:pointer;font-family:inherit}
+#start button:hover{background:#f0bb4a}
+@media (max-height:520px){#start .intro,#start .note{display:none}#start .card{padding:16px 22px}#start h1{font-size:22px}#start .date{font-size:16px;margin:0 0 6px}#start .grid{margin:6px 0;font-size:13px}#start button{margin-top:8px;padding:8px 30px;font-size:17px}#ld{margin:8px 0 2px}}
+@media (max-width:520px){#start .intro{display:none}}
+#hud{display:none}
+#clock{position:fixed;top:14px;left:14px;padding:10px 14px;background:rgba(8,14,20,.62);border-radius:10px;border:1px solid rgba(160,190,210,.25);max-width:380px;pointer-events:none}
+#clock.gq{animation:gqf 1s infinite;border-color:#ff5a4a}
+@keyframes gqf{0%,100%{background:rgba(120,10,10,.75)}50%{background:rgba(8,14,20,.62)}}
+#clk-date{font-size:12px;color:#9fb6c9}
+#clk-time{font-size:30px;font-weight:bold;letter-spacing:1px;font-variant-numeric:tabular-nums}
+#clk-sub{font-size:12px;color:#b9c8d4}
+#clk-ev{margin-top:6px;font-size:15px;color:#ffd27a;font-weight:bold}
+#clk-desc{font-size:12px;color:#cfd8df;line-height:1.5;margin-top:2px}
+#loc{position:fixed;top:14px;right:14px;padding:8px 14px;background:rgba(8,14,20,.62);border-radius:10px;font-size:15px;pointer-events:none;border:1px solid rgba(160,190,210,.25)}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 3px #000;pointer-events:none}
+#prompt{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);padding:8px 18px;background:rgba(8,14,20,.75);border-radius:20px;font-size:17px;opacity:0;transition:opacity .15s;pointer-events:none;white-space:nowrap;border:1px solid rgba(255,210,122,.45)}
+#hint{position:fixed;left:14px;bottom:14px;padding:10px 14px;background:rgba(8,14,20,.68);border-radius:10px;font-size:13px;line-height:1.9;opacity:0;transition:opacity 1.2s;pointer-events:none;border:1px solid rgba(160,190,210,.25)}
+#hint.show{opacity:1}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);padding:8px 18px;background:rgba(150,100,20,.9);border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80vw;text-align:center}
+#toast.show{opacity:1}
+#sndcap{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);padding:4px 14px;background:rgba(8,14,20,.72);border-radius:12px;font-size:13px;font-style:italic;color:#cfd8e0;opacity:0;transition:opacity .4s;pointer-events:none;max-width:80vw;text-align:center;z-index:16}
+#sndcap.show{opacity:1}
+html.touch #sndcap{top:calc(env(safe-area-inset-top) + 150px)}
+#info{position:fixed;top:70px;right:14px;bottom:14px;width:min(430px,44vw);background:rgba(10,16,22,.9);border:1px solid #3c5164;border-radius:12px;transform:translateX(110%);transition:transform .25s;display:flex;flex-direction:column;z-index:8}
+#info.show{transform:none}
+#info-body{overflow-y:auto;padding:14px 18px 18px;font-size:14px;line-height:1.65}
+#info h2{margin:0 0 6px;font-size:19px;color:#ffd27a}
+#info h3{margin:12px 0 2px;font-size:14px;color:#7fc4f0}
+#info p{margin:2px 0}
+#info ul{margin:2px 0;padding-left:18px}
+#info .spec{margin-top:12px;padding:8px 10px;background:rgba(200,140,40,.15);border-left:3px solid #d9a43a;font-size:13px}
+#info .src{margin-top:12px;font-size:12px;color:#93a3b0}
+#info .foot{padding:8px 18px;border-top:1px solid #2a3a48;font-size:12px;color:#93a3b0}
+#captions{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.cap{position:absolute;left:0;top:0;max-width:260px;padding:4px 9px;background:rgba(255,255,255,.88);color:#18232d;border-radius:8px;font-size:12.5px;line-height:1.4;box-shadow:0 2px 6px rgba(0,0,0,.4);white-space:normal}
+.cap:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:rgba(255,255,255,.88)}
+#map,#help{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);z-index:15}
+#map .box{display:flex;gap:14px;width:min(1300px,96vw);height:min(640px,90vh);padding:16px;background:#0f1820;border:1px solid #3c5164;border-radius:12px}
+#map .left{flex:1;display:flex;flex-direction:column;min-width:0}
+#map-canvas{flex:1;width:100%;border-radius:8px;min-height:0}
+#map-cur{padding:8px 2px;font-size:14px;color:#ffd27a}
+#map-list{width:300px;overflow-y:auto}
+#map-list h3{margin:6px 0;font-size:14px;color:#7fc4f0}
+#map-list button{display:block;width:100%;text-align:left;margin:3px 0;padding:7px 10px;border-radius:6px;border:1px solid #2f4253;background:#18252f;color:#e8edf2;font-size:13.5px;cursor:pointer;font-family:inherit}
+#map-list button:hover{background:#244050}
+#map-list button.cur{border-color:#ffcc33;color:#ffcc33}
+#map-list button.closed{opacity:.55;cursor:not-allowed;border-style:dashed}
+#map-list button small{display:block;font-size:11px;color:#9fb0bf;margin-top:1px}
+.fb-here{display:block;margin:10px 0 4px;padding:6px 10px;border-radius:6px;border:1px solid #7a5d2a;background:#2a2318;color:#ffd27a;font-size:13px;cursor:pointer;font-family:inherit;text-align:left}
+#map-list .fb-here{width:100%}
+.closebtn{margin-top:8px;padding:6px 14px;border-radius:6px;border:1px solid #3c5164;background:#203040;color:#fff;cursor:pointer;font-family:inherit}
+#help .box{width:min(820px,94vw);max-height:90vh;overflow-y:auto;padding:22px 28px;background:#0f1820;border:1px solid #3c5164;border-radius:12px;font-size:14px;line-height:1.75}
+#help h2{margin-top:0;color:#ffd27a}
+#help td{padding:2px 14px 2px 0;vertical-align:top}
+#paused{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);display:none;padding:12px 22px;background:rgba(8,14,20,.75);border-radius:10px;font-size:15px;pointer-events:none}
+#toast{z-index:17}
+/* owner UX 12-15: desktop map button (top right, under the location) + an always-visible compact key bar */
+#mapbtn{position:fixed;top:58px;right:14px;padding:7px 14px;background:rgba(8,14,20,.72);color:#e8eef2;border:1px solid rgba(160,190,210,.4);border-radius:10px;font:inherit;font-size:14px;cursor:pointer;display:none}
+#mapbtn:hover{background:rgba(30,50,66,.9);border-color:#ffcc33}
+#keybar{position:fixed;left:14px;bottom:14px;padding:5px 12px;background:rgba(8,14,20,.55);border-radius:8px;font-size:12.5px;color:#c9d5de;pointer-events:none;opacity:0;transition:opacity .8s;display:none}
+html:not(.touch) #hud.on #mapbtn,html:not(.touch) #hud.on #keybar{display:block}
+#keybar.show{opacity:1}
+html.nocrew .crewonly,html.notime .timeonly,html.nofb .fbonly,html.noint .intonly{display:none!important}
+#toast.tip{background:rgba(8,14,20,.86);border:1px solid rgba(255,204,51,.55)}
+#doortag{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);padding:6px 16px;border-radius:16px;background:rgba(8,14,20,.78);border:1px solid rgba(233,196,106,.6);color:#f0dcae;font-size:15px;letter-spacing:1px;opacity:0;transition:opacity .5s;pointer-events:none;z-index:9;white-space:nowrap}
+#doortag.show{opacity:1}
+#fb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);z-index:18;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#fb .box{position:relative;width:min(560px,96vw);max-height:100%;overflow-y:auto;padding:18px 20px;background:#0f1820;border:1px solid #3c5164;border-radius:12px;font-size:14px;line-height:1.5;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#fb h2{margin:0 0 4px;color:#ffd27a;font-size:19px}
+#fb .fb-sub{font-size:12.5px;color:#9fb6c9;margin-bottom:8px}
+#fb .fb-soon{margin:6px 0 10px;padding:8px 10px;border-left:3px solid #d9a43a;background:rgba(200,140,40,.15);font-size:13px}
+#fb .fb-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:18px;border:1px solid #3c5164;background:#203040;color:#fff;font-size:17px;cursor:pointer}
+#fb .fb-cats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+#fb .fb-cats button{padding:6px 12px;border-radius:16px;border:1px solid #3c5164;background:#18252f;color:#dfe6ec;font-family:inherit;font-size:13px;cursor:pointer}
+#fb .fb-cats button.on{background:#d9a43a;color:#1a1308;border-color:#d9a43a;font-weight:bold}
+#fb textarea,#fb input{width:100%;padding:8px 10px;border-radius:8px;border:1px solid #3c5164;background:#0a1118;color:#e8edf2;font-family:inherit;font-size:16px;-webkit-user-select:text;user-select:text;touch-action:auto}
+#fb textarea{resize:vertical;min-height:90px}
+#fb .fb-row{display:flex;gap:8px;margin-top:8px}
+#fb .fb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#fb .fb-ctx{margin-top:8px;font-size:12px;color:#93a3b0}
+#fb .fb-ctx pre{max-height:140px;overflow:auto;white-space:pre-wrap;word-break:break-all;background:#0a1118;padding:6px 8px;border-radius:6px;font-size:11px}
+#fb .fb-btns{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:10px}
+#fb .fb-btns span{flex:1;font-size:12px;color:#93a3b0}
+#fb .fb-send{background:#d9a43a;color:#1a1308;border-color:#d9a43a;font-weight:bold;padding:8px 22px}
+#fb-status{margin-top:6px;font-size:13px;min-height:1.2em}#fb-status.ok{color:#a6d46c}#fb-status.err{color:#ff9a8a}
+#fb-fallback textarea{font-size:12px;margin-top:6px}
+@media (max-height:500px){#fb .box{padding:10px 14px}#fb textarea{min-height:60px}#fb .fb-sub{margin-bottom:4px}}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:12}
+#travel{position:fixed;inset:0;background:#000;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s;z-index:18;display:flex;align-items:center;justify-content:center;color:#e8eef2;pointer-events:none}
+#travel.on{opacity:1;visibility:visible;transition:opacity .25s ease;pointer-events:auto}
+#travel .tv{width:min(420px,80vw);text-align:center}
+#tv-t{font-size:18px;letter-spacing:.04em;margin-bottom:14px}
+#travel .tvb{height:4px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+#tv-bar{height:100%;width:4%;background:#ffcc33;transition:width .3s ease}
+#tv-slow{display:none;margin-top:16px;font-size:14px;color:#b9c6cf}
+#tv-slow button{margin:12px 6px 0;padding:8px 18px;background:rgba(30,50,66,.9);color:#e8eef2;border:1px solid rgba(160,190,210,.5);border-radius:10px;font:inherit;cursor:pointer}
+#fade.go{animation:fd .6s ease-out}
+@keyframes fd{0%{opacity:1}100%{opacity:0}}
+
+/* ---------- boot / fallback ---------- */
+#nojs{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#0b1118;color:#fff;padding:24px;text-align:center;font-size:18px;line-height:1.7}
+#nojs b{color:#ffd27a;font-size:22px}
+#err{position:fixed;left:10px;right:10px;bottom:10px;z-index:200;display:none;padding:12px 14px;background:rgba(120,15,15,.95);border:1px solid #ff8a7a;border-radius:10px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:45vh;overflow:auto}
+#err button{float:right;margin-left:8px;padding:4px 10px;border-radius:6px;border:1px solid #fff;background:transparent;color:#fff;font-family:inherit}
+#startbtn:disabled{opacity:.6}
+.langbtn{font-family:inherit}
+#start .card .langbtn{position:absolute;top:10px;right:10px;margin:0!important;padding:4px 10px!important;font-size:13px!important;font-weight:normal;border-radius:6px;border:1px solid #6b7f90;background:rgba(20,30,40,.7);color:#dfe6ec;min-width:0!important}
+#start .card .langbtn:hover{background:#2a3c4c}
+html.en:not(.i18n) #start .card,html.en:not(.i18n) #hud,html.en:not(.i18n) #help{visibility:hidden}
+html:not(.touch) .mob{display:none!important}
+html.touch table.mob{display:table}
+#info-x{display:none}
+#touch,#tbtns{display:none}
+#rotate{display:none}
+/* ---------- touch devices ---------- */
+html.touch,html.touch body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;position:fixed;width:100%;height:100%}
+html.touch .desk{display:none!important}
+html.touch .mob{display:block}
+html.touch span.mob{display:inline}
+html.touch #info-body,html.touch #map-list,html.touch #help .box,html.touch #start{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html.touch #start{overflow-y:auto;align-items:safe center;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+html.touch #start .card{padding:18px 20px;max-height:none;margin:auto}
+html.touch #start h1{font-size:24px}
+html.touch #start .grid{grid-template-columns:1fr;font-size:14px}
+html.touch #start button{min-width:220px;padding:16px 40px;font-size:22px}
+html.touch #clock{top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));padding:6px 10px;max-width:min(300px,46vw)}
+html.touch #clk-time{font-size:22px}
+html.touch #clk-ev{font-size:13px;margin-top:2px}
+html.touch #clk-desc{display:none}
+html.touch #clk-date{font-size:10.5px}
+html.touch #clk-sub{font-size:11px}
+html.touch #loc{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));font-size:12.5px;padding:6px 10px;max-width:46vw}
+html.touch #prompt{bottom:auto;top:58%;font-size:14px;max-width:70vw;white-space:normal;text-align:center}
+html.touch #hint{left:50%;transform:translateX(-50%);bottom:auto;top:30%;font-size:13px;text-align:center}
+html.touch .cap{max-width:180px;font-size:11.5px}
+html.touch #info{background:rgba(10,16,22,.97);top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:auto;bottom:max(8px,env(safe-area-inset-bottom));width:min(430px,52vw);transform:translateX(-115%)}
+html.touch #info.show{transform:none}
+html.touch #info-x{display:block;position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:20px;border:1px solid #3c5164;background:#203040;color:#fff;font-size:20px;line-height:38px;text-align:center;z-index:2}
+html.touch #info-body{padding-right:52px}
+html.touch #map .box{width:calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - 20px);padding:10px;gap:10px}
+html.touch #map-list{width:min(300px,42vw);touch-action:pan-y}
+html.touch #map-list button{padding:10px 10px;font-size:14px}
+html.touch #map-close{display:block!important;position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:16;padding:10px 18px;font-size:16px;margin:0}
+html.touch #help .box{padding:16px 18px 0;font-size:13.5px}
+html.touch #help-close{position:sticky;bottom:0;display:block;width:100%;padding:12px;margin:10px 0 0;font-size:16px;box-shadow:0 -6px 12px #0f1820}
+html.touch #paused{display:none!important}
+/* #79 immersive HUD: 3 s idle on touch -> only a translucent joystick (and a glowing 「互动」 when something is in focus) */
+html.touch #clock,html.touch #loc,html.touch #tbtns .tbar,html.touch #tb-run,html.touch #tb-info,html.touch #joy,html.touch #prompt{transition:opacity .6s ease}
+html.touch.idle #clock,html.touch.idle #loc,html.touch.idle #tbtns .tbar,html.touch.idle #tb-run,html.touch.idle #tb-info:not(.hot),html.touch.idle #hint{opacity:0!important}
+html.touch.idle #joy{opacity:.35}
+/* safe areas (notch / home indicator) */
+#toast{top:max(70px,calc(env(safe-area-inset-top) + 56px))}
+  html.touch #toast{top:calc(env(safe-area-inset-top) + 100px)}   /* below the button row and the clock */
+#err{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
+html.touch #help .box{width:min(820px,calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-height:calc(100% - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+html.touch #prompt{max-width:calc(70vw - env(safe-area-inset-left) - env(safe-area-inset-right))}
+#touch{position:fixed;inset:0;z-index:6;touch-action:none}
+#tbtns{position:fixed;inset:0;z-index:9;pointer-events:none;touch-action:none}
+#tbtns .tbtn{pointer-events:auto;touch-action:none}
+#joy{position:absolute;left:calc(28px + env(safe-area-inset-left));bottom:calc(28px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:60px;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.35);pointer-events:none}
+#joy.active{background:rgba(255,255,255,.16)}
+#joy-knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:25px;background:rgba(255,255,255,.55);box-shadow:0 0 6px #000}
+#tbtns .tbtn{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:rgba(10,18,26,.55);border:2px solid rgba(255,255,255,.4);color:#fff;font-size:15px;font-weight:bold;text-shadow:0 1px 2px #000;-webkit-user-select:none;user-select:none}
+#tbtns .tbtn small{font-size:10px;font-weight:normal;opacity:.7}
+#tbtns .tbtn.down{background:rgba(255,210,122,.55)}
+#tbtns .tbtn.on{background:rgba(217,164,58,.75);border-color:#ffd27a}
+#tbtns .tbtn.hot{border-color:#ffd27a;box-shadow:0 0 12px #ffd27a;background:rgba(120,90,20,.6)}
+#tb-info{right:calc(24px + env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));width:70px;height:70px}
+#tb-run{right:calc(24px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px}
+#tbtns .tbar{position:absolute;right:calc(8px + env(safe-area-inset-right));top:calc(48px + env(safe-area-inset-top));display:flex;gap:6px}
+#tbtns .tbar .tbtn{position:static;width:auto;height:auto;padding:7px 10px;border-radius:9px;font-size:13px}
+html.touch #rotate{position:fixed;left:50%;bottom:calc(160px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;padding:6px 14px;border-radius:16px;background:rgba(8,14,20,.75);border:1px solid rgba(255,210,122,.5);font-size:13px;pointer-events:none;white-space:nowrap}
+html.touch #map-list{padding-top:46px}
+html.touch #map .left{overflow:hidden}
+html.touch #map-cur{padding:4px 2px;font-size:13px}
+html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
+@media (max-height:500px){html.touch #help .box{max-height:calc(100% - 12px);width:min(980px,96vw);padding:10px 16px 0;line-height:1.45;font-size:12.5px}html.touch #help h2{margin:0 0 4px;font-size:17px}html.touch #help-close{padding:9px;margin-top:6px}}
+@media (max-height:500px){html.touch #clk-date{font-size:10px;line-height:1.2}html.touch #clk-time{font-size:18px;line-height:1.1}html.touch #clk-sub{font-size:10.5px}html.touch #clk-ev{font-size:12px}html.touch #clock{max-width:min(260px,38vw);padding:5px 9px}html.touch #hint{top:38%;font-size:12px;line-height:1.7}}
+@media (orientation:landscape){html.touch #rotate{display:none!important}}
+@media (orientation:portrait){
+  html.touch #rotate{display:block}
+  html.touch #info{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));width:auto;top:max(8px,env(safe-area-inset-top));bottom:auto;height:50%}
+  html.touch #map .box{flex-direction:column}
+  html.touch #map-list{width:100%;flex:1}
+  html.touch #map-canvas{min-height:120px}
+  html.touch #clock{max-width:calc(56vw - 24px);box-sizing:border-box}   /* #5: clock left, button bar right, no overlap */
+  html.touch #loc{top:auto;bottom:calc(160px + env(safe-area-inset-bottom));display:none}
+  html.touch #tbtns .tbar{top:max(8px,env(safe-area-inset-top));flex-wrap:wrap;max-width:44vw;justify-content:flex-end}
+}
+@media (max-height:500px){html.touch #start .card{padding:12px 18px}html.touch #start .note,html.touch #start .intro{display:none}html.touch #start h1{font-size:20px}html.touch #start .sub{margin-bottom:6px;font-size:13px}html.touch #start .grid{grid-template-columns:1fr 1fr;margin:6px 0;font-size:13px}html.touch #start button{margin-top:8px;padding:12px 40px}}
+</style>
+</head>
+<body>
+<div id="nojs"><div><b>⚠ 此预览不支持运行游戏 · This preview can't run the game</b><br>本游戏需要 JavaScript 和 WebGL，请用 Safari 打开（电脑上也可用 Chrome）。<br>It needs JavaScript and WebGL: open the link in Safari or Chrome.<br><span style="font-size:14px;color:#9fb6c9">（iPhone 上：在 Telegram / “文件” App 中的预览通常会禁用脚本。可将文件放到网页服务器上，用 Safari 打开链接；或在电脑上用 Chrome / Safari 打开。）</span></div></div>
+<noscript><style>#start{display:none!important}</style></noscript>
+<div id="err"></div>
+<script>
+(function(){
+  // Runs before the (large) game bundle: hides the no-JS notice, sets up touch mode and on-screen error reporting.
+  var nj=document.getElementById('nojs'); if(nj) nj.style.display='none';
+  // language (i18n.js does the rest): ?lang= > saved > browser
+  var lg=(/[?&]lang=(zh|en)/i.exec(location.search)||[])[1]; if(lg) lg=lg.toLowerCase();
+  if(!lg){try{lg=localStorage.getItem('mo45.lang');}catch(_){} }
+  lg='zh';
+  window.__LANG=lg; document.documentElement.lang=lg==='en'?'en':'zh-CN'; if(lg==='en') document.documentElement.className+=' en';
+  var EN=lg==='en';
+  var q=location.search, touch=/[?&]touch=1/.test(q)?true:/[?&]touch=0/.test(q)?false:
+    !!((window.matchMedia&&matchMedia('(pointer: coarse)').matches)&&('ontouchstart' in window||navigator.maxTouchPoints>0));
+  window.__IS_TOUCH=touch;
+  if(touch) document.documentElement.className+=' touch';
+  window.__showError=function(msg){
+    try{var e=document.getElementById('err'); if(!e) return; e.style.display='block';
+      e.innerHTML='<button onclick="this.parentNode.style.display=\'none\'">'+(EN?'Close':'关闭')+'</button><b>'+(EN?'Something went wrong: ':'出错了：')+'</b>'+String(msg).replace(/[&<]/g,function(c){return c==='&'?'&amp;':'&lt;'})+
+      '<br><span style="opacity:.8">'+(EN?'If nothing happens inside an in-app browser (Telegram, WeChat, 小红书…), open the link in Safari or Chrome.':'若在 App 内置浏览器（Telegram、微信、小红书等）中无反应，请用 Safari 或 Chrome 打开链接。')+'</span>';}catch(_){}
+  };
+  window.addEventListener('error',function(ev){if(!window.__startGame) window.__bootFailed=ev.message||(EN?'script error':'脚本错误'); window.__showError((ev.message||(EN?'script error':'脚本错误'))+(ev.lineno?' @'+ev.lineno+':'+ev.colno:''));});
+  window.addEventListener('unhandledrejection',function(ev){ try{ev.preventDefault();}catch(_){}; /* never block on rejected promises */ });
+  if(touch){
+    // block pinch / double-tap zoom and page bounce on iOS
+    ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
+    var lastEnd=0; document.addEventListener('touchend',function(e){var n=Date.now(); if(n-lastEnd<350 && !(e.target.closest&&e.target.closest('button,#map-list,#info-body,#help .box,#fb'))) e.preventDefault(); lastEnd=n;},{passive:false});
+    document.addEventListener('touchmove',function(e){ if(e.touches&&e.touches.length>1) e.preventDefault(); if(!(e.target.closest&&e.target.closest('#info-body,#map-list,#help .box,#start,#fb'))) e.preventDefault();},{passive:false});
+    document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
+  }
+  // the start button works even before / if the game bundle fails: it reports the problem instead of doing nothing
+  window.__startRequested=false;
+  var fired=false;
+  function go(e){
+    if(e&&e.type!=='click'&&!touch) return;
+    if(e&&e.cancelable&&e.type!=='click') e.preventDefault();
+    if(fired) return; fired=true; setTimeout(function(){fired=false;},500);
+    try{
+      if(window.__startGame) window.__startGame();
+      else { window.__startRequested=true; if(window.__bootFailed) window.__showError((EN?'The game did not load: ':'游戏未能加载：')+window.__bootFailed); else { var b=document.getElementById('startbtn'); if(b) b.textContent=EN?'Loading…':'正在加载…'; } }
+    }catch(err){ window.__showError(err&&err.message?err.message:err); }
+  }
+  window.__startGo=go;
+})();
+</script>
+<canvas id="c"></canvas>
+<div id="captions"></div>
+<div id="fade"></div>
+<div id="travel" aria-live="polite"><div class="tv"><div id="tv-t">正在前往…</div><div class="tvb"><div id="tv-bar"></div></div><div id="tv-slow"><div id="tv-msg"></div><button id="tv-retry">重试</button><button id="tv-back">返回甲板</button></div></div></div>
+<div id="hud">
+  <div id="clock"><div id="clk-date" data-en="2 Sep 1945 · Tokyo Bay · Surrender Day">1945年9月2日 · 东京湾 · 投降签字日</div><div id="clk-time">--:--</div><div id="clk-sub"></div><div id="clk-ev"></div><div id="clk-desc"></div></div>
+  <div id="loc"></div>
+  <button id="mapbtn" class="desk-only" data-en="🗺 Map  M">🗺 地图 M</button>
+  <div id="keybar" class="desk-only" data-i18n="keybar"><kbd>M</kbd> 地图·快速前往 · <kbd>E</kbd> 说明<span class="fbonly"> · <kbd>K</kbd> 反馈</span> · <kbd>H</kbd> 帮助</div>
+  <div id="cross"></div>
+  <div id="prompt"></div>
+  <div id="hint" data-i18n="hint"><span class="mob">左下拖动摇杆 移动 · 右侧屏幕拖动 环顾<br>「互动」查看说明<span class="intonly"> · 走进门洞进出舱室</span> · 对着梯子推摇杆攀爬 · 「跑」奔跑<br>顶部按钮：地图<span class="timeonly"> · 时间</span> · 警报 · 视角<span class="fbonly"> · 反馈</span> · 帮助</span><span class="desk"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 · 鼠标 环顾 · <kbd>Shift</kbd> 奔跑<br><kbd>E</kbd> 查看说明<span class="intonly"> · 走进门洞</span> · 对着梯子按 <kbd>W</kbd> 攀爬 · <kbd>M</kbd> 地图与快速前往<br><span class="timeonly"><kbd>T</kbd> 时间流速 1× / 60× / 600× · </span><kbd>G</kbd> 拉响战斗警报 · <kbd>V</kbd> 第三人称<span class="fbonly"> · <kbd>K</kbd> 反馈</span> · <kbd>H</kbd> 帮助</span></div>
+  <div id="toast"></div>
+  <div id="sndcap" aria-live="polite"></div>
+  <div id="paused" data-i18n="paused">视角已解锁 —— 点击画面继续（<kbd>Esc</kbd> 可随时解锁鼠标）</div>
+</div>
+<div id="info"><button id="info-x" aria-label="关闭" data-en-aria="Close">✕</button><div id="info-body"></div><div class="foot" data-i18n="infofoot"><span class="desk">再按 <kbd>E</kbd> 或 <kbd>Esc</kbd> 关闭 · 可边看边走动</span><span class="mob">点右上角 ✕ 或再点「互动」关闭 · 可边看边环顾</span></div></div>
+<div id="map"><div class="box"><div class="left"><canvas id="map-canvas"></canvas><div id="map-cur"></div><div style="font-size:12px;color:#93a3b0" data-i18n="maplegend">红色箭头：你的位置与朝向（甲板上）；灰色：即将开放。<span class="desk" style="display:inline">按 <kbd>M</kbd> 或 <kbd>Esc</kbd> 关闭地图。</span></div></div><div id="map-list"></div></div><button id="map-close" class="closebtn" style="display:none" data-en="✕ Close map">✕ 关闭地图</button></div>
+<div id="help"><div class="box">
+  <h2 data-en="Controls · Help">操作说明 · 帮助</h2><button class="langbtn closebtn" style="float:right;margin-top:-44px">EN</button><button id="bobbtn" class="closebtn" style="float:right;margin:-44px 8px 0 0" aria-pressed="true"></button>
+  <button id="deckbtn" class="closebtn" style="display:block;margin:2px 0 10px" aria-pressed="false"></button>
+  <table class="mob" data-i18n="helpmob">
+  <tr><td>左下摇杆</td><td>按住拖动＝移动（推到底再往外拖＝奔跑）</td></tr>
+  <tr><td>右侧屏幕</td><td>手指拖动＝环顾四周</td></tr>
+  <tr><td>「互动」</td><td>看向带说明的物体时（按钮发亮），打开中文说明面板；点 ✕ 或再点一次关闭</td></tr>
+  <tr><td>门与梯</td><td>门和舱口就是真实的开口：直接走进去。面对直梯把摇杆往前推即可攀爬（低头向下爬）</td></tr>
+  <tr><td>「跑」</td><td>奔跑开关</td></tr>
+  <tr><td>「翻越」</td><td>面对栏杆时翻过去（只能翻到已开放的甲板，落差不超过 2.5 米；舷外栏杆不能翻）</td></tr>
+  <tr><td>地图</td><td>全舰平面图：点击列表快速前往甲板位置；灰色为「即将开放」</td></tr>
+  <tr class="timeonly"><td>时间</td><td>切换时间流速 1× / 60× / 600×</td></tr>
+  <tr><td>警报</td><td>立即拉响战斗警报（15 分钟游戏时间的战斗部署演习）</td></tr>
+  <tr><td colspan="2">建议横屏游玩。iPhone 静音开关打开时没有声音。</td></tr>
+  <tr><td>「视角」</td><td>切换第一人称 / 第三人称（越肩跟随，镜头遇舱壁自动拉近；拖动右侧屏幕绕人物旋转）</td></tr>
+  <tr class="fbonly"><td>反馈</td><td>提交问题、真实感意见或建议（私密，仅开发者可见）</td></tr>
+  </table>
+  <table class="desk" data-i18n="helpdesk">
+  <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键</td><td>前后左右移动</td></tr>
+  <tr><td>鼠标</td><td>环顾四周（先点击画面锁定鼠标；<kbd>Esc</kbd> 解锁。若无法锁定，可按住鼠标左键拖动视角）</td></tr>
+  <tr><td><kbd>Shift</kbd></td><td>奔跑</td></tr>
+  <tr><td><kbd>空格</kbd></td><td>翻越面前的栏杆（只能翻到已开放的甲板，落差不超过 2.5 米；舷外栏杆不能翻）</td></tr>
+  <tr><td><kbd>E</kbd></td><td>靠近并看向带说明的物体时，打开中文说明面板（用途、参数、人员、1945年史话、资料来源）；再按一次关闭</td></tr>
+  <tr><td><kbd>R</kbd> / 「3D 展示」</td><td>仅部分精选实物（目前为一号主炮塔、5 英寸副炮、40 毫米和 20 毫米高射炮）的说明面板上有「3D 展示」按钮时可用：单独展示这件实物的 3D 模型（拖动旋转、滚轮或双指缩放、双击复位；<kbd>Esc</kbd> 或再按 <kbd>R</kbd> 返回）</td></tr>
+  <tr><td><kbd>W</kbd> / <kbd>S</kbd></td><td>门和舱口就是真实的开口：直接走进去。站到直梯前按 W 向上爬（低头或按 S 向下）；斜梯直接走上走下。没有瞬间移动</td></tr>
+  <tr><td><kbd>V</kbd> / 「视角」</td><td>切换第一人称 / 第三人称视角（越肩跟随，镜头遇到舱壁、天花板会自动拉近；iPhone 上拖动右侧屏幕即可绕人物旋转）</td></tr>
+  <tr><td><kbd>M</kbd></td><td>全舰平面图：显示当前位置，点击列表可快速前往甲板位置；灰色为「即将开放」</td></tr>
+  <tr class="timeonly"><td><kbd>T</kbd></td><td>切换时间流速：1×（实时）/ 60×（1秒=1分钟）/ 600×（一天约 2.4 分钟）</td></tr>
+  <tr><td><kbd>G</kbd></td><td>立即拉响战斗警报，触发 15 分钟（游戏时间）的全员战斗部署演习</td></tr>
+  <tr><td><kbd>Q</kbd></td><td>切换画质：高 / 中 / 低（默认自动）</td></tr>
+  <tr><td><kbd>B</kbd></td><td>切换甲板颜色：1945年“甲板蓝”(Deck Blue 20-B，默认) ↔ 柚木原色（博物馆现状）</td></tr>
+  <tr><td><kbd>N</kbd></td><td>声音开关</td></tr>
+  <tr><td><kbd>L</kbd></td><td>中文 / English</td></tr>
+  <tr class="fbonly"><td><kbd>K</kbd></td><td>反馈：报告问题、真实感意见或建议（私密）</td></tr>
+  <tr><td><kbd>H</kbd></td><td>显示 / 隐藏本帮助</td></tr>
+  </table>
+  <div data-i18n="helpabout"><h3>关于本版本</h3>
+  <p>· 舰体按真实比例（全长 270.4 米、舷宽约 33 米），主要部件位置依据密苏里号总布置图的肋位换算；外形有所简化。<br>
+  · 甲板与上层建筑布置依据 1944 年版总布置图；细部多为参照同期照片的推测还原，带“（推测还原）”标注。<br>
+  · 时间线依据本舰 1945 年 9 月 2 日航海日志：受降仪式 09:02–09:25 在 01 甲板举行。<br>
+  · 标有「即将开放」的区域将在后续更新中陆续开放。</p></div>
+  <div id="ver" style="font-size:11px;color:#6f8394;margin-top:6px"></div>
+  <button id="help-close" class="closebtn" data-en="Close (H)">关闭（H）</button>
+</div></div>
+<div id="start"><div class="card wst"><h1>全船测试版</h1><div class="sub">选一个地方直接进入。到了以后可以自由走动，按 M（手机点「地图」）换地方。</div>
+<style>
+#start .card.wst{max-width:760px}
+#wst h3{margin:14px 0 6px;font-size:14px;color:#c9b27a;text-align:left;font-weight:600}
+#wst .r{display:flex;flex-wrap:wrap;gap:8px}
+#wst button{flex:1 1 150px;min-height:46px;margin:0!important;padding:8px 12px!important;font-size:16px!important;border-radius:8px;border:1px solid #6b7f90;background:rgba(24,36,48,.88);color:#f1f4f6;font-family:inherit;min-width:0!important;cursor:pointer;touch-action:manipulation}
+#wst button:hover{background:#2f4659}
+#wst-go{display:none}
+#start.go #wst{display:none}#start.go #wst-go{display:block}
+#start:not(.go) #ld,#startbtn{display:none!important}
+#wst-slow{display:none;margin-top:14px}
+#dlbar{display:none!important}
+</style>
+<div id="wst"></div>
+<div id="wst-go"><div class="sub">正在前往：<b id="wst-n"></b></div><div id="wst-slow">加载比平时慢。<a href="" style="color:#ffd27a">重新载入</a> · <a href="./" style="color:#ffd27a">回到菜单</a></div></div>
+<div id="ld"><div id="ld-track"><div id="ld-fill"></div></div><div id="ld-txt"><span id="ld-stage">载入程序</span><span id="ld-pct">0%</span></div></div>
+  <button id="startbtn" disabled onclick="window.__startGo&&__startGo(event)" ontouchend="window.__startGo&&__startGo(event)" onpointerup="window.__startGo&&__startGo(event)">点击开始</button>
+  <div class="credit" data-i18n="credit">背景照片：美国海军 80-G-K-15394，1945年9月2日，仪式结束后日本代表团离舰（美国国家档案馆 / NHHC，公有领域）</div>
+</div></div>
+<div id="doortag" aria-live="polite"></div>
+<div id="zload" data-en="Loading nearby compartments…">正在载入附近舱室…</div>
+<div id="touch"></div>
+<div id="rotate" data-en="📱 Turn your phone sideways for a wider view">📱 建议横屏游玩，视野更大</div>
+<script>window.__WSTJS='game.082deb4f.js'</script><script>
+(function(){
+  var E=[{"id":"broadway","g":"第三甲板","t":"百老汇（中央大通道）","at":"3rd:-24,0","yaw":-1.5708},{"id":"berthing","g":"第二甲板","t":"士兵住舱","at":"2nd:A-208L:173"},{"id":"mess","g":"第二甲板","t":"士兵餐厅","at":"2nd:C-206L:23"},{"id":"galley","g":"第二甲板","t":"厨房","at":"2nd:C-201LA:31"},{"id":"bridge","g":"指挥舱室","t":"驾驶室","ext":1,"to":[27.6,14.883,2.2,-1.5708],"cmd":"04"},{"id":"tower","g":"指挥舱室","t":"装甲司令塔","ext":1,"to":[21.85,14.883,1.2,-1.07],"cmd":"04"},{"id":"chart","g":"指挥舱室","t":"海图室","ext":1,"to":[18.3,14.883,0.9,-1.5708],"cmd":"04"},{"id":"cic","g":"指挥舱室","t":"作战情报中心","to":[30,-3.62,7.4,1.5708],"cmd":"cic"},{"id":"fire1","g":"机器舱","t":"一号锅炉舱","to":[21.5,-3.99,0,1.5708]},{"id":"engine1","g":"机器舱","t":"一号轮机舱","to":[8.5,-4.45,0,1.5708]},{"id":"steer","g":"机器舱","t":"舵机舱","at":"1st_platform:C-435E:4"},{"id":"officers","g":"上层建筑","t":"军官住舱（01 甲板）","to":[14,8,-4.2,0]},{"id":"deck","g":"露天","t":"舷梯登舰（正常开始）"}],S=document.getElementById('start'),h='',g='';
+  E.forEach(function(e){ if(e.g!==g){h+=(g?'</div>':'')+'<h3>'+e.g+'</h3><div class="r">'; g=e.g;} h+='<button data-e="'+e.id+'">'+e.t+'</button>'; });
+  document.getElementById('wst').innerHTML=h+'</div>';
+  // files that a start below decks does not need are kept back until the visitor has arrived, then come three at a time; a file that fails or hangs is asked for again
+  var OUT=/assets\/(topside_detail|fit|fitp|mb|crew|look\/(topside|skyvis)|lookdev\/(textures|bay)|sfx|ix)|assets\/lookdev\/.*ripple/,
+      IN_EXT=/assets\/(topside_detail|crew|look\/topside|lookdev\/bay|sfx|ix)/,hold=null,Q=[],run=0,nf=window.fetch.bind(window),GZ=typeof DecompressionStream!=='undefined';
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  async function get(i,o){
+    var u=typeof i==='string'?i:(i&&i.url)||'',plain=!o||(!o.method||o.method==='GET');
+    if(!plain||/^(data|blob):/.test(u)||(/^https?:/.test(u)&&u.indexOf(location.origin)!==0)) return nf(i,o);
+    if(GZ&&/assets\/wholeship\/(kit|doorkit|kitfar|cmd\/\w+)\.bin$/.test(u)) try{ var z=await nf(u+'.gz'); if(z.ok) return new Response(z.body.pipeThrough(new DecompressionStream('gzip')),{status:200,headers:{'content-type':'application/octet-stream'}}); }catch(e){}
+    for(var k=0;;k++){ var c=o&&o.signal||typeof AbortController==='undefined'?null:new AbortController(),t=c&&setTimeout(function(){c.abort();},25000);
+      try{ var r=await nf(i,c?Object.assign({},o,{signal:c.signal}):o); clearTimeout(t); if(r.status<500||k>2) return r; }catch(e){ clearTimeout(t); if(k>2||(o&&o.signal&&o.signal.aborted)) throw e; } await wait(600*(k+1)); } }
+  function pump(){ while(!hold&&run<3&&Q.length){ var q=Q.shift(); run++; (function(q){ get(q[0],q[1]).then(function(r){q[2](r);},q[3]).finally(function(){ setTimeout(function(){run--;pump();},60); }); })(q); } }
+  window.fetch=function(i,o){ var u=typeof i==='string'?i:(i&&i.url)||''; if(hold&&hold.test(u)&&!(W.want&&W.want.test(u))) return new Promise(function(a,b){Q.push([i,o,a,b]);}); return get(i,o); };
+  var W=window.__WST={entry:null,held:function(){return Q.length;},release:function(){ if(!hold) return; hold=null; pump(); }};
+  function go(id){ if(W.entry) return; var e=E.filter(function(x){return x.id===id;})[0]; if(!e) return;
+    W.entry=id; W.t0=performance.now(); hold=e.ext?IN_EXT:(e.at||e.to)?OUT:null; document.getElementById('wst-n').textContent=e.t; S.classList.add('go'); S.scrollTop=0;
+    var s=document.createElement('script'); s.src=window.__WSTJS; s.onerror=function(){ window.__showError('程序没有载入，请检查网络后重试。'); document.getElementById('wst-slow').style.display='block'; }; document.body.appendChild(s);
+    setTimeout(function(){ document.getElementById('wst-slow').style.display='block'; },45000); }
+  document.getElementById('wst').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) go(b.dataset.e); });
+  var z=(/[?&]z=(\w+)/.exec(location.search)||[])[1]; if(z) setTimeout(function(){go(z);},0);
+})();
+</script>
+
+</body>
+</html>

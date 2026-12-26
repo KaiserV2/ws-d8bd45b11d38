@@ -1,0 +1,743 @@
+{
+ "outfits": {
+  "dungarees": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "shirt_chambray_long",
+   "collar_chambray",
+   "pocket_chambray",
+   "placket_chambray",
+   "stencil_shirt_back",
+   "undershirt_v",
+   "trousers_dungaree",
+   "pockets_dungaree_rear",
+   "belt_black",
+   "belt_buckle",
+   "shoes_black",
+   "hat_white",
+   "Hair_short04"
+  ],
+  "dungarees_rolled": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "shirt_chambray_rolled",
+   "collar_chambray",
+   "pocket_chambray",
+   "placket_chambray",
+   "stencil_shirt_back",
+   "undershirt_v",
+   "trousers_dungaree",
+   "pockets_dungaree_rear",
+   "belt_black",
+   "belt_buckle",
+   "shoes_black",
+   "skin_forearms",
+   "hat_white",
+   "Hair_short02"
+  ],
+  "gq_gun_crew": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "shirt_chambray_rolled",
+   "collar_chambray",
+   "pocket_chambray",
+   "placket_chambray",
+   "stencil_shirt_back",
+   "undershirt_v",
+   "trousers_dungaree",
+   "pockets_dungaree_rear",
+   "belt_black",
+   "belt_buckle",
+   "shoes_black",
+   "skin_forearms",
+   "helmet_m1",
+   "kapok_vest",
+   "kapok_collar",
+   "Hair_short04"
+  ],
+  "gq_talker": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "shirt_chambray_long",
+   "collar_chambray",
+   "pocket_chambray",
+   "placket_chambray",
+   "stencil_shirt_back",
+   "undershirt_v",
+   "trousers_dungaree",
+   "pockets_dungaree_rear",
+   "belt_black",
+   "belt_buckle",
+   "shoes_black",
+   "helmet_talker_mk2",
+   "headset_phones",
+   "headset_transmitter",
+   "kapok_vest",
+   "kapok_collar",
+   "Hair_short04"
+  ],
+  "watch_talker": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "shirt_chambray_long",
+   "collar_chambray",
+   "pocket_chambray",
+   "placket_chambray",
+   "stencil_shirt_back",
+   "undershirt_v",
+   "trousers_dungaree",
+   "pockets_dungaree_rear",
+   "belt_black",
+   "belt_buckle",
+   "shoes_black",
+   "headset_phones",
+   "Hair_short02"
+  ],
+  "undress_whites": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "jumper_white",
+   "jumper_collar",
+   "undershirt_v",
+   "trousers_white_bells",
+   "shoes_black",
+   "hat_white",
+   "Hair_short04"
+  ],
+  "undress_whites_neckerchief": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "jumper_white",
+   "jumper_collar",
+   "neckerchief_black",
+   "undershirt_v",
+   "trousers_white_bells",
+   "shoes_black",
+   "hat_white",
+   "Hair_short04"
+  ],
+  "mess_cook": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "tshirt_white",
+   "skin_forearms",
+   "skin_upperarms",
+   "trousers_white_bells",
+   "apron_white",
+   "shoes_black",
+   "hat_white",
+   "Hair_short02"
+  ],
+  "corpsman": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "shirt_chambray_long",
+   "collar_chambray",
+   "pocket_chambray",
+   "placket_chambray",
+   "stencil_shirt_back",
+   "undershirt_v",
+   "trousers_dungaree",
+   "pockets_dungaree_rear",
+   "belt_black",
+   "belt_buckle",
+   "shoes_black",
+   "brassard_corpsman",
+   "bag_strap",
+   "bag_medical",
+   "hat_white",
+   "Hair_short04"
+  ],
+  "officer_khaki": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "shirt_khaki",
+   "collar_khaki",
+   "pockets_khaki",
+   "placket_khaki",
+   "rank_officer",
+   "undershirt_v",
+   "trousers_khaki",
+   "belt_khaki_web",
+   "belt_buckle",
+   "shoes_brown",
+   "cap_combination",
+   "cap_combination_visor",
+   "cap_device",
+   "Hair_short02"
+  ],
+  "officer_khaki_garrison": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "shirt_khaki",
+   "collar_khaki",
+   "pockets_khaki",
+   "placket_khaki",
+   "rank_officer",
+   "undershirt_v",
+   "trousers_khaki",
+   "belt_khaki_web",
+   "belt_buckle",
+   "shoes_brown",
+   "cap_garrison_khaki",
+   "Hair_short02"
+  ],
+  "cpo_khaki": [
+   "skin_head",
+   "skin_hands",
+   "Eyes",
+   "Brows",
+   "Lashes",
+   "shirt_khaki",
+   "collar_khaki",
+   "pockets_khaki",
+   "placket_khaki",
+   "rank_cpo",
+   "undershirt_v",
+   "trousers_khaki",
+   "belt_khaki_web",
+   "belt_buckle",
+   "shoes_brown",
+   "cap_combination",
+   "cap_combination_visor",
+   "cap_device",
+   "Hair_short04"
+  ]
+ },
+ "tris": {
+  "dungarees": {
+   "lod0": {
+    "cloth": 7329,
+    "skin": 5196,
+    "hair": 728,
+    "total": 13253
+   },
+   "lod1": {
+    "cloth": 1898,
+    "skin": 700,
+    "hair": 250,
+    "total": 2848
+   },
+   "lod2": {
+    "cloth": 379,
+    "skin": 108,
+    "total": 487
+   }
+  },
+  "dungarees_rolled": {
+   "lod0": {
+    "cloth": 6929,
+    "skin": 5796,
+    "hair": 779,
+    "total": 13504
+   },
+   "lod1": {
+    "cloth": 1900,
+    "skin": 699,
+    "hair": 250,
+    "total": 2849
+   },
+   "lod2": {
+    "cloth": 379,
+    "skin": 108,
+    "total": 487
+   }
+  },
+  "gq_gun_crew": {
+   "lod0": {
+    "cloth": 8157,
+    "skin": 5796,
+    "hair": 784,
+    "total": 14737
+   },
+   "lod1": {
+    "cloth": 1900,
+    "skin": 699,
+    "hair": 250,
+    "total": 2849
+   },
+   "lod2": {
+    "cloth": 380,
+    "skin": 108,
+    "total": 488
+   }
+  },
+  "gq_talker": {
+   "lod0": {
+    "cloth": 8920,
+    "skin": 5196,
+    "hair": 784,
+    "total": 14900
+   },
+   "lod1": {
+    "cloth": 1900,
+    "skin": 700,
+    "hair": 250,
+    "total": 2850
+   },
+   "lod2": {
+    "cloth": 379,
+    "skin": 108,
+    "total": 487
+   }
+  },
+  "watch_talker": {
+   "lod0": {
+    "cloth": 6617,
+    "skin": 5196,
+    "hair": 1491,
+    "total": 13304
+   },
+   "lod1": {
+    "cloth": 1899,
+    "skin": 700,
+    "hair": 250,
+    "total": 2849
+   },
+   "lod2": {
+    "cloth": 380,
+    "skin": 108,
+    "total": 488
+   }
+  },
+  "undress_whites": {
+   "lod0": {
+    "cloth": 7245,
+    "skin": 5196,
+    "hair": 728,
+    "total": 13169
+   },
+   "lod1": {
+    "cloth": 1899,
+    "skin": 700,
+    "hair": 250,
+    "total": 2849
+   },
+   "lod2": {
+    "cloth": 379,
+    "skin": 108,
+    "total": 487
+   }
+  },
+  "undress_whites_neckerchief": {
+   "lod0": {
+    "cloth": 7345,
+    "skin": 5196,
+    "hair": 728,
+    "total": 13269
+   },
+   "lod1": {
+    "cloth": 1898,
+    "skin": 700,
+    "hair": 250,
+    "total": 2848
+   },
+   "lod2": {
+    "cloth": 380,
+    "skin": 108,
+    "total": 488
+   }
+  },
+  "mess_cook": {
+   "lod0": {
+    "cloth": 6270,
+    "skin": 6196,
+    "hair": 779,
+    "total": 13245
+   },
+   "lod1": {
+    "cloth": 1899,
+    "skin": 700,
+    "hair": 250,
+    "total": 2849
+   },
+   "lod2": {
+    "cloth": 380,
+    "skin": 110,
+    "total": 490
+   }
+  },
+  "corpsman": {
+   "lod0": {
+    "cloth": 7937,
+    "skin": 5196,
+    "hair": 728,
+    "total": 13861
+   },
+   "lod1": {
+    "cloth": 1899,
+    "skin": 700,
+    "hair": 250,
+    "total": 2849
+   },
+   "lod2": {
+    "cloth": 379,
+    "skin": 108,
+    "total": 487
+   }
+  },
+  "officer_khaki": {
+   "lod0": {
+    "cloth": 6735,
+    "skin": 5196,
+    "hair": 923,
+    "total": 12854
+   },
+   "lod1": {
+    "cloth": 1900,
+    "skin": 700,
+    "hair": 249,
+    "total": 2849
+   },
+   "lod2": {
+    "cloth": 379,
+    "skin": 108,
+    "total": 487
+   }
+  },
+  "officer_khaki_garrison": {
+   "lod0": {
+    "cloth": 6539,
+    "skin": 5196,
+    "hair": 1077,
+    "total": 12812
+   },
+   "lod1": {
+    "cloth": 1898,
+    "skin": 700,
+    "hair": 249,
+    "total": 2847
+   },
+   "lod2": {
+    "cloth": 379,
+    "skin": 108,
+    "total": 487
+   }
+  },
+  "cpo_khaki": {
+   "lod0": {
+    "cloth": 6735,
+    "skin": 5196,
+    "hair": 818,
+    "total": 12749
+   },
+   "lod1": {
+    "cloth": 1900,
+    "skin": 700,
+    "hair": 250,
+    "total": 2850
+   },
+   "lod2": {
+    "cloth": 379,
+    "skin": 108,
+    "total": 487
+   }
+  }
+ },
+ "clips": {
+  "idle": {
+   "source": "CMU 77_02 (subject 77)",
+   "frames": 155,
+   "seconds": 5.17,
+   "loop": true,
+   "root_speed_mps": 0.005,
+   "climb_rate_mps": 0.0,
+   "note": "standing, subtle weight shift"
+  },
+  "walk": {
+   "source": "CMU 07_01 (subject 07)",
+   "frames": 33,
+   "seconds": 1.1,
+   "loop": true,
+   "root_speed_mps": 1.462,
+   "climb_rate_mps": 0.0,
+   "note": "in place; play with timeScale = speed / root_speed_mps"
+  },
+  "run": {
+   "source": "CMU 09_01 (subject 09)",
+   "frames": 23,
+   "seconds": 0.77,
+   "loop": true,
+   "root_speed_mps": 3.611,
+   "climb_rate_mps": 0.0,
+   "note": "in place jog/run (GQ)"
+  },
+  "climb_ladder": {
+   "source": "CMU 14_33 (subject 14)",
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "root_speed_mps": 0.109,
+   "climb_rate_mps": 0.196,
+   "note": "ladder climb cycle, in place (vertical trend removed): translate the character up the ladder at climb_rate_mps"
+  },
+  "scrub_holystone": {
+   "source": "CMU 80_19 (subject 80)",
+   "frames": 94,
+   "seconds": 3.13,
+   "loop": true,
+   "root_speed_mps": 0.011,
+   "climb_rate_mps": 0.0,
+   "note": "push-broom motion = holystone/deck-scrub with a long-handled block"
+  },
+  "handle_ammo": {
+   "source": "CMU 26_10 (subject 26)",
+   "frames": 175,
+   "seconds": 5.83,
+   "loop": false,
+   "root_speed_mps": 0.003,
+   "climb_rate_mps": 0.0,
+   "note": "bend, lift from deck to chest (40 mm clip / powder can); one-shot"
+  },
+  "eat_upper": {
+   "source": "CMU 79_12 (subject 79)",
+   "frames": 219,
+   "seconds": 7.3,
+   "loop": true,
+   "root_speed_mps": 0.002,
+   "climb_rate_mps": 0.0,
+   "note": "upper body of eating; combined with seated legs -> sit_eat"
+  },
+  "salute": {
+   "source": "hand-keyed IK over CMU 77_02 idle",
+   "frames": 75,
+   "seconds": 2.5,
+   "loop": false,
+   "note": "raise 0.33 s, hold 1.2 s, cut away; ref NH-96795 commissioning salute"
+  },
+  "binoculars": {
+   "source": "hand-keyed IK over CMU 77_02 idle",
+   "frames": 240,
+   "seconds": 8.0,
+   "loop": true,
+   "note": "7x50 binoculars held at the eyes, slow +-12 deg horizon scan; ref 80-G-K-4534, K-4537"
+  },
+  "loader_40mm": {
+   "source": "hand-keyed IK over CMU 77_02 idle",
+   "frames": 72,
+   "seconds": 2.4,
+   "loop": true,
+   "note": "loader cycle 2.4 s: take clip at waist (left), lift, drop into the loader guide ~1.6 m; ref 80-G-K-5579"
+  },
+  "sit_eat": {
+   "source": "CMU 79_12 eating (upper body) + hand-keyed seated legs (IK)",
+   "frames": 219,
+   "seconds": 7.3,
+   "loop": true,
+   "note": "origin on deck; hips at 0.52 m -> mess bench seat ~0.45 m, table ~0.75 m in front (-Y)"
+  },
+  "sit_deck": {
+   "source": "hand-keyed IK over CMU 77_02 idle",
+   "frames": 150,
+   "seconds": 5.0,
+   "loop": true,
+   "note": "sitting on the deck/ready-box edge, knees up, forearms on knees (smoke break pose)"
+  },
+  "sleep_rack": {
+   "source": "hand-keyed (no CMU lying trial)",
+   "frames": 150,
+   "seconds": 5.0,
+   "loop": true,
+   "note": "lying on back, origin = mattress top under the hips, head toward +Y (rotate the root to fit the rack); ref 80-G-470244, 80-G-470207"
+  },
+  "talker": {
+   "source": "hand-keyed IK over CMU 77_02 idle",
+   "frames": 150,
+   "seconds": 5.0,
+   "loop": true,
+   "note": "phone talker: right hand holds the transmitter mouthpiece at the mouth; use prop sp_mouthpiece (RightHand); ref 80-G-K-4537"
+  },
+  "carry_tray": {
+   "source": "hand-keyed IK over CMU 77_02 idle",
+   "frames": 150,
+   "seconds": 5.0,
+   "loop": true,
+   "note": "standing/queueing in the mess line with a steel mess tray held flat in both hands; prop mess_tray (LeftHand); for walking blend upper body with walk (\u63a8\u6d4b pose)"
+  }
+ },
+ "faces": [
+  "face_f01",
+  "face_f02",
+  "face_f03",
+  "face_f04",
+  "face_f05",
+  "face_f06",
+  "face_f07",
+  "face_f08"
+ ],
+ "builds": [
+  "build_heavy",
+  "build_slim",
+  "build_muscular"
+ ],
+ "skins": [
+  "light_a",
+  "light_b",
+  "mature",
+  "olive",
+  "dark"
+ ],
+ "bones": [
+  "Hips",
+  "LHipJoint",
+  "LeftUpLeg",
+  "LeftLeg",
+  "LeftFoot",
+  "LeftToeBase",
+  "LowerBack",
+  "Spine",
+  "Spine1",
+  "LeftShoulder",
+  "LeftArm",
+  "LeftForeArm",
+  "LeftHand",
+  "LThumb",
+  "LeftFingerBase",
+  "LeftHandFinger1",
+  "Neck",
+  "Neck1",
+  "Head",
+  "RightShoulder",
+  "RightArm",
+  "RightForeArm",
+  "RightHand",
+  "RThumb",
+  "RightFingerBase",
+  "RightHandFinger1",
+  "RHipJoint",
+  "RightUpLeg",
+  "RightLeg",
+  "RightFoot",
+  "RightToeBase"
+ ],
+ "props": {
+  "binoculars": {
+   "node": "prop_binoculars",
+   "bone": "RightHand",
+   "ref": {
+    "clip": "binoculars",
+    "time": 0.0
+   },
+   "clips": [
+    "binoculars"
+   ],
+   "tris": 492,
+   "note": "7x50 porro binoculars, held at the eyes (80-G-K-4534, K-4537)"
+  },
+  "clip_40mm": {
+   "node": "prop_clip_40mm",
+   "bone": "LeftHand",
+   "ref": {
+    "clip": "loader_40mm",
+    "time": 0.43333333333333335
+   },
+   "clips": [
+    "loader_40mm",
+    "handle_ammo"
+   ],
+   "tris": 1720,
+   "note": "Bofors 40 mm 4-round clip (40x311R HE-T); projectile paint \u63a8\u6d4b"
+  },
+  "holystone": {
+   "node": "prop_holystone",
+   "bone": "RightHand",
+   "ref": {
+    "clip": "scrub_holystone",
+    "time": 0.0
+   },
+   "clips": [
+    "scrub_holystone"
+   ],
+   "tris": 48,
+   "note": "holystone (sandstone block) pushed with a broom handle, BJM 1940 p. 210"
+  },
+  "mess_tray": {
+   "node": "prop_mess_tray",
+   "bone": "LeftHand",
+   "ref": {
+    "clip": "carry_tray",
+    "time": 0.0
+   },
+   "clips": [
+    "carry_tray"
+   ],
+   "tris": 96,
+   "note": "pressed steel compartment tray (\u63a8\u6d4b pattern); for sit_eat place it on the table instead (root-relative)"
+  },
+  "sp_headset": {
+   "node": "prop_sp_headset",
+   "bone": "Head",
+   "ref": "rest",
+   "clips": [
+    "any"
+   ],
+   "tris": 408,
+   "note": "sound-powered phone talker set; add to any outfit (e.g. helmeted gun-crew talker)"
+  },
+  "sp_transmitter": {
+   "node": "prop_sp_transmitter",
+   "bone": "Spine1",
+   "ref": "rest",
+   "clips": [
+    "any"
+   ],
+   "tris": 104,
+   "note": "sound-powered phone talker set; add to any outfit (e.g. helmeted gun-crew talker)"
+  },
+  "sp_mouthpiece": {
+   "node": "prop_sp_mouthpiece",
+   "bone": "RightHand",
+   "ref": {
+    "clip": "talker",
+    "time": 0.0
+   },
+   "clips": [
+    "talker"
+   ],
+   "tris": 104,
+   "note": "transmitter mouthpiece held at the mouth (80-G-K-4537)"
+  }
+ },
+ "prop_checks": {
+  "binoculars_eyepiece_to_eye_m": 0.24,
+  "clip_hand_span_m": 0.272,
+  "holystone_stone_bottom_z_min_max_m": [
+   0.013,
+   0.43
+  ],
+  "mouthpiece_to_mouth_m": 0.227
+ }
+}

@@ -10,7 +10,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>密苏里号 · 全船测试版</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="script" href="game.57c6006f.js">
+<link rel="preload" as="script" href="game.25a3f541.js">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#e8edf2;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
@@ -339,7 +339,8 @@ html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
 </div></div>
 <div id="start"><div class="card wst"><h1>全船测试版</h1><div class="sub">选一个地方直接进入。到了以后可以自由走动，按 M（手机点「地图」）换地方。</div>
 <style>
-#start .card.wst{max-width:760px}
+#start{overflow-y:auto;align-items:safe center;overscroll-behavior:contain}#start::before{position:fixed}
+#start .card.wst{max-width:760px;margin:auto}
 #wst h3{margin:14px 0 6px;font-size:14px;color:#c9b27a;text-align:left;font-weight:600}
 #wst .r{display:flex;flex-wrap:wrap;gap:8px}
 #wst button{flex:1 1 150px;min-height:46px;margin:0!important;padding:8px 12px!important;font-size:16px!important;border-radius:8px;border:1px solid #6b7f90;background:rgba(24,36,48,.88);color:#f1f4f6;font-family:inherit;min-width:0!important;cursor:pointer;touch-action:manipulation}
@@ -349,9 +350,13 @@ html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
 #start:not(.go) #ld,#startbtn{display:none!important}
 #wst-slow{display:none;margin-top:14px}
 #dlbar{display:none!important}
+.wst-p i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;margin:14px auto 10px;max-width:420px}
+.wst-p i b{display:block;height:100%;background:#ffcc33}
+.wst-p span{font-size:14px;color:#c9d3da}
+#start.go #ld,.wstgo #travel .tvb{display:none!important}
 </style>
 <div id="wst"></div>
-<div id="wst-go"><div class="sub">正在前往：<b id="wst-n"></b></div><div id="wst-slow">加载比平时慢。<a href="" style="color:#ffd27a">重新载入</a> · <a href="./" style="color:#ffd27a">回到菜单</a></div></div>
+<div id="wst-go"><div class="sub">正在前往：<b id="wst-n"></b></div><div id="wst-p" class="wst-p"></div><div id="wst-slow">加载比平时慢。<a href="" style="color:#ffd27a">重新载入</a> · <a href="./" style="color:#ffd27a">回到菜单</a></div></div>
 <div id="ld"><div id="ld-track"><div id="ld-fill"></div></div><div id="ld-txt"><span id="ld-stage">载入程序</span><span id="ld-pct">0%</span></div></div>
   <button id="startbtn" disabled onclick="window.__startGo&&__startGo(event)" ontouchend="window.__startGo&&__startGo(event)" onpointerup="window.__startGo&&__startGo(event)">点击开始</button>
   <div class="credit" data-i18n="credit">背景照片：美国海军 80-G-K-15394，1945年9月2日，仪式结束后日本代表团离舰（美国国家档案馆 / NHHC，公有领域）</div>
@@ -360,13 +365,13 @@ html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
 <div id="zload" data-en="Loading nearby compartments…">正在载入附近舱室…</div>
 <div id="touch"></div>
 <div id="rotate" data-en="📱 Turn your phone sideways for a wider view">📱 建议横屏游玩，视野更大</div>
-<script>window.__WSTJS='game.57c6006f.js'</script><script>
+<script>window.__WSTJS='game.25a3f541.js'</script><script>
 (function(){
-  var E=[{"id":"broadway","g":"第三甲板","t":"百老汇（中央大通道）","at":"3rd:-24,0","yaw":-1.5708},{"id":"berthing","g":"第二甲板","t":"士兵住舱","at":"2nd:A-208L:173"},{"id":"mess","g":"第二甲板","t":"士兵餐厅","at":"2nd:C-206L:23"},{"id":"galley","g":"第二甲板","t":"厨房","at":"2nd:C-201LA:31"},{"id":"bridge","g":"指挥舱室","t":"驾驶室","ext":1,"to":[27.6,14.883,2.2,-1.5708],"cmd":"04"},{"id":"tower","g":"指挥舱室","t":"装甲司令塔","ext":1,"to":[23.2,14.883,1,-0.785],"cmd":"04"},{"id":"chart","g":"指挥舱室","t":"海图室","ext":1,"to":[18.3,14.883,0.9,-1.5708],"cmd":"04"},{"id":"cic","g":"指挥舱室","t":"作战情报中心","to":[30,-3.62,7.4,1.5708],"cmd":"cic"},{"id":"fire1","g":"机器舱","t":"一号锅炉舱","to":[21.5,-3.99,0,1.5708]},{"id":"engine1","g":"机器舱","t":"一号轮机舱","to":[8.5,-4.45,0,1.5708]},{"id":"steer","g":"机器舱","t":"舵机舱","at":"1st_platform:C-435E:4"},{"id":"officers","g":"上层建筑","t":"军官住舱（01 甲板）","to":[14,8,-4.2,0]},{"id":"deck","g":"露天","t":"舷梯登舰（正常开始）"}],S=document.getElementById('start'),h='',g='';
+  var E=[{"id":"broadway","g":"第三甲板","t":"百老汇（中央大通道）","at":"3rd:-24,0","yaw":-1.5708},{"id":"berthing","g":"第二甲板","t":"士兵住舱","at":"2nd:A-208L:173"},{"id":"mess","g":"第二甲板","t":"士兵餐厅","at":"2nd:C-206L:23"},{"id":"galley","g":"第二甲板","t":"厨房","at":"2nd:C-201LA:31"},{"id":"bridge","g":"指挥舱室","t":"驾驶室","ext":1,"to":[27.6,14.883,2.2,-1.5708],"cmd":"04"},{"id":"tower","g":"指挥舱室","t":"装甲司令塔","ext":1,"to":[23.2,14.883,1,-0.785],"cmd":"04"},{"id":"chart","g":"指挥舱室","t":"海图室","ext":1,"to":[18.3,14.883,0.9,-1.5708],"cmd":"04"},{"id":"cic","g":"指挥舱室","t":"作战情报中心","to":[30,-3.62,7.4,1.5708],"cmd":"cic"},{"id":"plot","g":"指挥舱室","t":"主炮射控解算室","to":[25.9,-3.37,3.2,-1.35],"cmd":"plot"},{"id":"plot2","g":"指挥舱室","t":"副炮射控解算室","to":[28.6,-3.37,-3.6,-2.2],"cmd":"plot"},{"id":"central","g":"指挥舱室","t":"损管中心","to":[24,-0.35,-1.2,-1],"cmd":"dc"},{"id":"radio","g":"指挥舱室","t":"无线电中心","to":[29.7,-0.61,1.4,1.3],"cmd":"radio"},{"id":"comm","g":"指挥舱室","t":"主通信站和译电室","to":[31.2,-0.61,-5,0.95],"cmd":"comm"},{"id":"flag","g":"指挥舱室","t":"司令部标图室","ext":1,"to":[17.6,12.597,1.2,-0.6],"cmd":"flag"},{"id":"con","g":"指挥舱室","t":"08层操舰站","ext":1,"to":[8.7,24.024,0,-1.5708],"cmd":"con"},{"id":"fire1","g":"机器舱","t":"一号锅炉舱","to":[21.5,-3.99,0,1.5708]},{"id":"engine1","g":"机器舱","t":"一号轮机舱","to":[8.5,-4.45,0,1.5708]},{"id":"steer","g":"机器舱","t":"舵机舱","at":"1st_platform:C-435E:4"},{"id":"officers","g":"上层建筑","t":"军官住舱（01 甲板）","to":[14,8,-4.2,0]},{"id":"captain","g":"上层建筑","t":"舰长舱（01 甲板）","to":[13.3,8.022,6.9,-0.829]},{"id":"admiral","g":"上层建筑","t":"将官舱（02 甲板）","to":[13.4,10.308,5.2,-0.934]},{"id":"sky1","g":"上层建筑","t":"一号副炮指挥仪（06 甲板）","at":"06:A-0601C:7"},{"id":"turret2","g":"主炮与副炮","t":"二号主炮塔：一发炮弹的路线（从药库走到炮尾）","at":"turret2"},{"id":"turret2_gunhouse","g":"主炮与副炮","t":"二号主炮塔炮室","at":"turret2_gunhouse"},{"id":"mount5","g":"主炮与副炮","t":"5 英寸双联炮","at":"mount5"},{"id":"director38","g":"主炮与副炮","t":"前主炮指挥仪","at":"director38"},{"id":"deck","g":"露天","t":"舷梯登舰（正常开始）"}],S=document.getElementById('start'),h='',g='';
   E.forEach(function(e){ if(e.g!==g){h+=(g?'</div>':'')+'<h3>'+e.g+'</h3><div class="r">'; g=e.g;} h+='<button data-e="'+e.id+'">'+e.t+'</button>'; });
   document.getElementById('wst').innerHTML=h+'</div>';
   // files that a start below decks does not need are kept back until the visitor has arrived, then come three at a time; a file that fails or hangs is asked for again
-  var OUT=/assets\/(topside_detail|fit|fitp|mb|crew|look\/(topside|skyvis)|lookdev\/(textures|bay)|sfx|ix)|assets\/lookdev\/.*ripple/,
+  var OUT=/assets\/(topside_detail|rooms\/|fit|fitp|mb|crew|look\/(topside|skyvis)|lookdev\/(textures|bay)|sfx|ix)|assets\/lookdev\/.*ripple/,
       IN_EXT=/assets\/(topside_detail|crew|look\/topside|lookdev\/bay|sfx|ix)/,hold=null,Q=[],run=0,nf=window.fetch.bind(window),GZ=typeof DecompressionStream!=='undefined';
   function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
   async function get(i,o){
@@ -377,9 +382,24 @@ html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
       try{ var r=await nf(i,c?Object.assign({},o,{signal:c.signal}):o); clearTimeout(t); if(r.status<500||k>2) return r; }catch(e){ clearTimeout(t); if(k>2||(o&&o.signal&&o.signal.aborted)) throw e; } await wait(600*(k+1)); } }
   function pump(){ while(!hold&&run<3&&Q.length){ var q=Q.shift(); run++; (function(q){ get(q[0],q[1]).then(function(r){q[2](r);},q[3]).finally(function(){ setTimeout(function(){run--;pump();},60); }); })(q); } }
   window.fetch=function(i,o){ var u=typeof i==='string'?i:(i&&i.url)||''; if(hold&&hold.test(u)&&!(W.want&&W.want.test(u))) return new Promise(function(a,b){Q.push([i,o,a,b]);}); return get(i,o); };
-  var W=window.__WST={entry:null,held:function(){return Q.length;},release:function(){ if(!hold) return; hold=null; pump(); }};
+  var W=window.__WST={entry:null,held:function(){return Q.length;},release:function(){ if(!hold) return; hold=null; var o=function(q){var u=typeof q[0]==='string'?q[0]:(q[0]&&q[0].url)||'';return /lookdev/.test(u)?0:/_lod2/.test(u)?1:/_lod/.test(u)?2:3;}; Q.sort(function(a,b){return o(a)-o(b);}); pump(); }};
+  // progress on both covers (this page's and the travel cover): bytes that have arrived against what this entry was measured to need, and the stage; it never goes back
+  function progress(e){
+    var need=(e.mb||20)*1e6,got=0,p=0,t0=performance.now(),step='下载程序',el=document.getElementById('wst-p'),tv=null;
+    var add=function(l){ l.forEach(function(r){ if(!W.arrived) got+=r.encodedBodySize||0; }); };
+    try{ new PerformanceObserver(function(l){add(l.getEntries());}).observe({type:'resource',buffered:true}); }catch(_){}
+    var iv=setInterval(function(){
+      if(W.arrived){ clearInterval(iv); if(tv) tv.remove(); document.documentElement.classList.remove('wstgo'); return; }
+      var s=null; try{ s=window.__game&&__game.travelState(); }catch(_){}
+      var b=window.__BOOT,on=s&&s.on,a=Math.min(1,got/need),c=1-Math.exp(-(performance.now()-t0)/60000);
+      if(on) step=s.stage==='compile'||s.stage==='frames'?'准备画面':'布置舱室'; else if(b&&window.__game) step='载入舰体';
+      p=Math.max(p,Math.min(0.99,on&&(s.stage==='compile'||s.stage==='frames')?0.93+0.05*c:0.82*a+0.1*c)); W.p=p;
+      var h='<i><b style="width:'+Math.round(p*100)+'%"></b></i><span>'+step+' · '+Math.round(p*100)+'%（已下载 '+(got/1e6).toFixed(1)+' MB）</span>'; el.innerHTML=h;
+      if(!tv){ var q=document.querySelector('#travel .tv'); if(q){ tv=document.createElement('div'); tv.className='wst-p'; q.insertBefore(tv,q.querySelector('#tv-slow')); document.documentElement.classList.add('wstgo'); } }
+      if(tv) tv.innerHTML=h;
+    },250); }
   function go(id){ if(W.entry) return; var e=E.filter(function(x){return x.id===id;})[0]; if(!e) return;
-    W.entry=id; W.t0=performance.now(); hold=e.ext?IN_EXT:(e.at||e.to)?OUT:null; document.getElementById('wst-n').textContent=e.t; S.classList.add('go'); S.scrollTop=0;
+    W.entry=id; W.t0=performance.now(); hold=e.ext&&!e.cmd?IN_EXT:(e.at||e.to)?OUT:null; progress(e); document.getElementById('wst-n').textContent=e.t; S.classList.add('go'); S.scrollTop=0;
     var s=document.createElement('script'); s.src=window.__WSTJS; s.onerror=function(){ window.__showError('程序没有载入，请检查网络后重试。'); document.getElementById('wst-slow').style.display='block'; }; document.body.appendChild(s);
     setTimeout(function(){ document.getElementById('wst-slow').style.display='block'; },45000); }
   document.getElementById('wst').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) go(b.dataset.e); });

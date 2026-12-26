@@ -10,7 +10,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>密苏里号 · 全船测试版</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="preload" as="script" href="game.3f2c6128.js">
+<link rel="preload" as="script" href="game.0b7cd202.js">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#e8edf2;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
@@ -346,7 +346,7 @@ html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
 #wst button{flex:1 1 150px;min-height:46px;margin:0!important;padding:8px 12px!important;font-size:16px!important;border-radius:8px;border:1px solid #6b7f90;background:rgba(24,36,48,.88);color:#f1f4f6;font-family:inherit;min-width:0!important;cursor:pointer;touch-action:manipulation}
 #wst button:hover{background:#2f4659}
 #wst-go{display:none}
-#start.go #wst{display:none}#start.go #wst-go{display:block}
+#wst-cr{margin:14px 0 0;font-size:13px}#wst-cr a{color:#c9b27a}#start.go #wst,#start.go #wst-cr{display:none}#start.go #wst-go{display:block}
 #start:not(.go) #ld,#startbtn{display:none!important}
 #wst-slow{display:none;margin-top:14px}
 #dlbar{display:none!important}
@@ -355,7 +355,7 @@ html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
 .wst-p span{font-size:14px;color:#c9d3da}
 #start.go #ld,.wstgo #travel .tvb{display:none!important}
 </style>
-<div id="wst"></div>
+<div id="wst"></div><p id="wst-cr"><a href="credits.html" target="_blank" rel="noopener">素材署名与许可（Credits）</a></p>
 <div id="wst-go"><div class="sub">正在前往：<b id="wst-n"></b></div><div id="wst-p" class="wst-p"></div><div id="wst-slow">加载比平时慢。<a href="" style="color:#ffd27a">重新载入</a> · <a href="./" style="color:#ffd27a">回到菜单</a></div></div>
 <div id="ld"><div id="ld-track"><div id="ld-fill"></div></div><div id="ld-txt"><span id="ld-stage">载入程序</span><span id="ld-pct">0%</span></div></div>
   <button id="startbtn" disabled onclick="window.__startGo&&__startGo(event)" ontouchend="window.__startGo&&__startGo(event)" onpointerup="window.__startGo&&__startGo(event)">点击开始</button>
@@ -365,13 +365,14 @@ html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
 <div id="zload" data-en="Loading nearby compartments…">正在载入附近舱室…</div>
 <div id="touch"></div>
 <div id="rotate" data-en="📱 Turn your phone sideways for a wider view">📱 建议横屏游玩，视野更大</div>
-<script>window.__WSTJS='game.3f2c6128.js'</script><script>
+<script>window.__WSTJS='game.0b7cd202.js'</script><script>
 (function(){
   var E=[{"id":"broadway","g":"第三甲板","t":"百老汇（中央大通道）","at":"3rd:-24,0","yaw":-1.5708},{"id":"berthing","g":"第二甲板","t":"士兵住舱","at":"2nd:A-208L:173"},{"id":"mess","g":"第二甲板","t":"士兵餐厅","at":"2nd:C-206L:23"},{"id":"galley","g":"第二甲板","t":"厨房","at":"2nd:C-201LA:31"},{"id":"bridge","g":"指挥舱室","t":"驾驶室","ext":1,"to":[27.6,14.883,2.2,-1.5708],"cmd":"04"},{"id":"tower","g":"指挥舱室","t":"装甲司令塔","ext":1,"to":[23.2,14.883,1,-0.785],"cmd":"04"},{"id":"chart","g":"指挥舱室","t":"海图室","ext":1,"to":[18.3,14.883,0.9,-1.5708],"cmd":"04"},{"id":"cic","g":"指挥舱室","t":"作战情报中心","to":[30,-3.62,7.4,1.5708],"cmd":"cic"},{"id":"plot","g":"指挥舱室","t":"主炮射控解算室","to":[25.9,-3.37,3.2,-1.35],"cmd":"plot"},{"id":"plot2","g":"指挥舱室","t":"副炮射控解算室","to":[28.6,-3.37,-3.6,-2.2],"cmd":"plot"},{"id":"aplot","g":"指挥舱室","t":"后主炮射控解算室（第三甲板）","to":[-60.1,-0.36,5.5,-1.35],"cmd":"aplot"},{"id":"central","g":"指挥舱室","t":"损管中心","to":[24,-0.35,-1.2,-1],"cmd":"dc"},{"id":"radio","g":"指挥舱室","t":"无线电中心","to":[29.7,-0.61,1.4,1.3],"cmd":"radio"},{"id":"comm","g":"指挥舱室","t":"主通信站和译电室","to":[31.2,-0.61,-5,0.95],"cmd":"comm"},{"id":"flag","g":"指挥舱室","t":"司令部标图室","ext":1,"to":[17.6,12.597,1.2,-0.6],"cmd":"flag","view":0},{"id":"con","g":"指挥舱室","t":"08层操舰站","ext":1,"to":[8.7,24.024,0,-1.5708],"cmd":"con"},{"id":"fire1","g":"机器舱","t":"一号锅炉舱","to":[21.5,-3.99,0,1.5708]},{"id":"fire2","g":"机器舱","t":"二号锅炉舱","to":[1.99,-3.99,0,1.5708]},{"id":"fire3","g":"机器舱","t":"三号锅炉舱","to":[-17.51,-3.99,0,1.5708]},{"id":"fire4","g":"机器舱","t":"四号锅炉舱","to":[-37.02,-3.99,0,1.5708]},{"id":"engine1","g":"机器舱","t":"一号轮机舱","to":[8.5,-4.45,0,1.5708]},{"id":"engine2","g":"机器舱","t":"二号轮机舱","to":[-11.01,-4.45,0,1.5708]},{"id":"engine3","g":"机器舱","t":"三号轮机舱","to":[-30.51,-4.45,0,1.5708]},{"id":"engine4","g":"机器舱","t":"四号轮机舱","to":[-50.02,-4.45,0,1.5708]},{"id":"steer","g":"机器舱","t":"舵机舱","at":"1st_platform:C-435E:4"},{"id":"radio2","g":"下层甲板与弹药库","t":"第二无线电发信室（第三甲板）","at":"3rd:B-341C:159"},{"id":"issue","g":"下层甲板与弹药库","t":"主物资发放室（第三甲板）","at":"3rd:A-306A:261"},{"id":"mag40","g":"下层甲板与弹药库","t":"40毫米弹药库（第一平台）","at":"1st_platform:-59.9,-4.2","yaw":4.712},{"id":"cold","g":"下层甲板与弹药库","t":"果蔬冷藏库（第一平台）","at":"1st_platform:C-414A:24"},{"id":"stores","g":"下层甲板与弹药库","t":"舰船物资储藏室（第二平台）","at":"2nd_platform:85.67,-3.41","yaw":3.142},{"id":"marines","g":"下层甲板与弹药库","t":"陆战队储藏室（底舱）","at":"hold:A-708A:58"},{"id":"officers","g":"上层建筑","t":"军官住舱（01 甲板）","to":[14,8,-4.2,0]},{"id":"captain","g":"上层建筑","t":"舰长舱（01 甲板）","to":[13.3,8.022,6.9,-0.829]},{"id":"admiral","g":"上层建筑","t":"将官舱（02 甲板）","to":[13.4,10.308,5.2,-0.934]},{"id":"sky1","g":"上层建筑","t":"一号副炮指挥仪（06 甲板）","at":"06:A-0601C:7"},{"id":"turret2","g":"主炮与副炮","t":"二号主炮塔：一发炮弹的路线（从药库走到炮尾）","at":"turret2"},{"id":"turret2_gunhouse","g":"主炮与副炮","t":"二号主炮塔炮室","at":"turret2_gunhouse"},{"id":"turret1_gunhouse","g":"主炮与副炮","t":"一号主炮塔炮室","at":"turret1_gunhouse"},{"id":"turret3_gunhouse","g":"主炮与副炮","t":"三号主炮塔炮室","at":"turret3_gunhouse"},{"id":"mount5","g":"主炮与副炮","t":"5 英寸双联炮","at":"mount5"},{"id":"director38","g":"主炮与副炮","t":"前主炮指挥仪","at":"director38"},{"id":"director38_aft","g":"主炮与副炮","t":"后主炮指挥仪","at":"director38_aft"},{"id":"deck","g":"露天","t":"舷梯登舰（正常开始）","ext":1,"to":[42,0.45,14.725,-1.5708]}],S=document.getElementById('start'),h='',g='';
   E.forEach(function(e){ if(e.g!==g){h+=(g?'</div>':'')+'<h3>'+e.g+'</h3><div class="r">'; g=e.g;} h+='<button data-e="'+e.id+'">'+e.t+'</button>'; });
   document.getElementById('wst').innerHTML=h+'</div>';
   // files that a start below decks does not need are kept back until the visitor has arrived, then come three at a time; a file that fails or hangs is asked for again
   var OUT=/assets\/(topside_detail|rooms\/|fit|fitp|mb|crew|look\/(topside|skyvis)|lookdev\/(textures|bay)|sfx|ix)|assets\/lookdev\/.*ripple/,
+      OUTC=new RegExp(OUT.source+'|assets/dr/'),   // a command room: nor the cabin doors of the wardroom deck
       IN_EXT=/assets\/(topside_detail|crew|look\/topside|lookdev\/bay|sfx|ix)/,hold=null,Q=[],run=0,nf=window.fetch.bind(window),GZ=typeof DecompressionStream!=='undefined';
   function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
   async function get(i,o){
@@ -381,12 +382,13 @@ html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
     for(var k=0;;k++){ var c=o&&o.signal||typeof AbortController==='undefined'?null:new AbortController(),n=0,t=c&&setInterval(function(){ if(++n>=25){clearInterval(t);c.abort();} },1000);   // counts seconds in which the page runs: after a long busy stretch the answer that is already there is taken, not thrown away
       try{ var r=await nf(i,c?Object.assign({},o,{signal:c.signal}):o); clearInterval(t); if(r.status<500||k>2) return r; }catch(e){ clearInterval(t); if(k>2||(o&&o.signal&&o.signal.aborted)) throw e; } await wait(600*(k+1)); } }
   function pump(){ while(!hold&&run<3&&Q.length){ var q=Q.shift(); run++; (function(q){ get(q[0],q[1]).then(function(r){q[2](r);},q[3]).finally(function(){ setTimeout(function(){run--;pump();},60); }); })(q); } }
-  window.fetch=function(i,o){ var u=typeof i==='string'?i:(i&&i.url)||''; if(hold&&hold.test(u)&&!(W.want&&W.want.test(u))) return new Promise(function(a,b){Q.push([i,o,a,b]);}); return get(i,o); };
+  window.fetch=function(i,o){ var u=typeof i==='string'?i:(i&&i.url)||''; var k=u&&new URL(u,location.href).href; if(P[k]){ var q=P[k]; delete P[k]; return q.catch(function(){ return get(i,o); }); } if(hold&&hold.test(u)&&!(W.want&&W.want.test(u))) return new Promise(function(a,b){Q.push([i,o,a,b]);}); return get(i,o); };
   var W=window.__WST={entry:null,held:function(){return Q.length;},release:function(){ if(!hold) return; hold=null; var o=function(q){var u=typeof q[0]==='string'?q[0]:(q[0]&&q[0].url)||'';return /lookdev/.test(u)?0:/_lod2/.test(u)?1:/_lod/.test(u)?2:3;}; Q.sort(function(a,b){return o(a)-o(b);}); pump(); }};
   // progress on both covers (this page's and the travel cover): bytes that have arrived against what this entry was measured to need, and the stage; it never goes back
   function progress(e){
     var need=(e.mb||20)*1e6,got=0,p=0,t0=performance.now(),step='下载程序',el=document.getElementById('wst-p'),tv=null;
     var add=function(l){ l.forEach(function(r){ if(!W.arrived) got+=r.encodedBodySize||0; }); };
+    W.add=function(n){ if(!W.arrived) got+=n; };
     try{ new PerformanceObserver(function(l){add(l.getEntries());}).observe({type:'resource',buffered:true}); }catch(_){}
     var iv=setInterval(function(){
       if(W.arrived){ clearInterval(iv); if(tv) tv.remove(); document.documentElement.classList.remove('wstgo'); return; }
@@ -398,9 +400,27 @@ html.touch #map .left>div:last-child{font-size:11px;line-height:1.35}
       if(!tv){ var q=document.querySelector('#travel .tv'); if(q){ tv=document.createElement('div'); tv.className='wst-p'; q.insertBefore(tv,q.querySelector('#tv-slow')); document.documentElement.classList.add('wstgo'); } }
       if(tv) tv.innerHTML=h;
     },250); }
+  // the files every start in a command room needs are asked for together with the program, not after it (the program takes them from here); what is asked for once is handed over once
+  var P={},MB=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches&&('ontouchstart' in window||navigator.maxTouchPoints>0))||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  // the room itself is fetched AND made ready (unzipped, unpacked, pictures decoded) by a worker that starts before the program: the page is busy building the ship for seconds.  Taken over by src/wholeship/cmdroom.js; when anything fails there, that loads the room itself
+  var UNPACK="async function unpack(ab, D, mobile) {\n  let x = new Uint8Array(ab); while (x[0] === 31 && x[1] === 139) x = new Uint8Array(await new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());\n  const B = D.sq ? new ArrayBuffer(D.sq) : x.buffer, b = new Uint8Array(B), dim = [0, 1, 2].map((k) => D.mx[k] - D.mn[k]), out = [], give = []; let o = 0;\n  for (const e of D.groups) for (const kind of ['parts', 'shell']) {\n    const q = e[kind]; if (!q) continue; const n = q.v[1] / 6, v0 = q.v[0], m = q.i[1], I = new Uint32Array(B, q.i[0], m);\n    if (D.sq) {\n      for (let c = 0; c < 24; c++, o += n) {\n        let p = v0 + c, h = 0;\n        if (c < 6 || (c > 11 && c < 16)) { for (let k = 0, l = o, r = o + n; k < n; k++, p += 24) { const z = x[l + k] | x[r + k] << 8; h = (h + ((z >> 1) ^ -(z & 1))) & 65535; b[p] = h & 255; b[p + 1] = h >> 8; } c++; o += n; }\n        else for (let k = 0; k < n; k++, p += 24) { h = (h + x[o + k]) & 255; b[p] = h; }\n      }\n      let hi = -1; for (let k = 0; k < m; k++) { const a = hi + 1 - (x[o + k] | x[o + m + k] << 8 | x[o + 2 * m + k] << 16 | x[o + 3 * m + k] << 24); I[k] = a; if (a > hi) hi = a; } o += 4 * m;\n    }\n    const u16 = new Uint16Array(B, v0, n * 12), g = { n, name: e.name, kind };\n    if (e.name === 'ext') { g.u16 = u16.slice(); g.s8 = new Int8Array(B, v0, n * 24).slice(); g.I = I.slice(); out.push(g); give.push(g.u16.buffer, g.s8.buffer, g.I.buffer); continue; }\n    const a0 = new Uint16Array(n * 4), a2 = new Uint16Array(n * 2), a1 = new Int8Array(n * 4), a3 = new Uint8Array(n * 4), sh = kind === 'shell', a4 = sh ? new Uint16Array(n * 2) : new Uint8Array(n * 4), nn = new Int8Array(n * 4);\n    for (let k = 0, p = v0, w = 0, j = 0, t = 0; k < n; k++, p += 24, w += 12, j += 4, t += 2) {\n      a0[j] = u16[w]; a0[j + 1] = u16[w + 1]; a0[j + 2] = u16[w + 2]; a0[j + 3] = u16[w + 3]; a2[t] = u16[w + 6]; a2[t + 1] = u16[w + 7];\n      const nx = b[p + 8] << 24 >> 24, ny = b[p + 9] << 24 >> 24, nz = b[p + 10] << 24 >> 24, X = nx * dim[0], Y = ny * dim[1], Z = nz * dim[2], l = 127 / (Math.sqrt(X * X + Y * Y + Z * Z) || 1);\n      a1[j] = nx; a1[j + 1] = ny; a1[j + 2] = nz; nn[j] = X * l; nn[j + 1] = Y * l; nn[j + 2] = Z * l; a3[j] = b[p + 16]; a3[j + 1] = b[p + 17]; a3[j + 2] = b[p + 18]; a3[j + 3] = b[p + 19];\n      if (sh) { a4[t] = u16[w + 10]; a4[t + 1] = u16[w + 11]; } else { a4[j] = b[p + 20]; a4[j + 1] = b[p + 21]; a4[j + 2] = b[p + 22]; a4[j + 3] = b[p + 23]; }\n    }\n    Object.assign(g, { a0, a1, a2, a3, a4, nn, I: I.slice(0, mobile && !sh ? q.big : m) }); out.push(g); give.push(a0.buffer, a1.buffer, a2.buffer, a3.buffer, a4.buffer, nn.buffer, g.I.buffer);\n  }\n  return [out, give];\n}";
+  function worker(e){ if(!UNPACK||typeof Worker==='undefined'||typeof OffscreenCanvas==='undefined'||!GZ) return false;
+    var b=new URL('assets/wholeship/cmd/',location.href).href,a={j:b+e.cmd+'.json',b:b+e.cmd+'.bin',a:b+e.cmd+(MB?'_atlas_m.webp':'_atlas.webp'),l:b+e.cmd+'_lm.png',s:b+(MB?'surf_m.jpg':'surf.jpg'),mb:MB};
+    var src=UNPACK+';'+function(){ onmessage=async function(ev){ var q=ev.data; try{ postMessage({up:1});
+      var get=async function(u){ var r=await fetch(u); if(!r.ok) throw new Error(u+' '+r.status); return r; },n=function(x){ postMessage({n:x}); return x; };
+      var pic=async function(u){ var f=await (await get(u)).blob(); n(f.size); return createImageBitmap(f,{colorSpaceConversion:'none',premultiplyAlpha:'none',imageOrientation:'none'}); };
+      var bin=async function(){ var r=await get(q.b),x=await r.arrayBuffer(); n(x.byteLength); return x; };
+      var surf=async function(){ var i=await pic(q.s),w=q.mb?256:512,L=i.height/i.width,c=new OffscreenCanvas(w,w*L),x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(i,0,0,w,w*L); return {n:w,L:L,d:x.getImageData(0,0,w,w*L).data.buffer}; };
+      var A=pic(q.a),l=pic(q.l),s=surf(),B=bin(); [A,l,s,B].forEach(function(p){p.catch(function(){});});
+      var D=await (await get(q.j)).json(),G=await unpack(await B,D,q.mb),o={D:D,G:G[0],a:await A,l:await l,s:await s}; postMessage({o:o},G[1].concat([o.a,o.l,o.s.d]));
+    }catch(x){ postMessage({err:String(x)}); } }; }.toString().replace(/^function\s*\(\)\s*\{|\}$/g,'');
+    try{ var u=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),w=new Worker(u); }catch(x){ return false; }
+    W.room={name:e.cmd,p:new Promise(function(ok,no){ var end=function(f,v){ w.terminate(); URL.revokeObjectURL(u); f(v); }; w.onmessage=function(m){ m=m.data; if(m.up){ if(W.up) W.up(); } else if(m.n) W.add&&W.add(m.n); else if(m.o) end(ok,m.o); else end(no,new Error(m.err)); }; w.onerror=function(x){ end(no,x); }; setTimeout(function(){ no(new Error('worker: 40 s')); },40000); })}; W.room.p.catch(function(){}); w.postMessage(a); return true; }
+  function early(e){ if(!e.cmd) return; var c='assets/wholeship/cmd/',L=(worker(e)?[]:[c+e.cmd+'.json',c+e.cmd+'.bin',c+e.cmd+(MB?'_atlas_m.webp':'_atlas.webp'),c+e.cmd+'_lm.png',c+(MB?'surf_m.jpg':'surf.jpg')]).concat(['assets/lookdev/lighting/hdri/overcast_'+(MB?'mobile':'desktop')+'.hdr']); if(e.ext&&e.view!==0) L.push(c+'view.bin');
+    L.forEach(function(u){ var k=new URL(u,location.href).href; P[k]=get(u); P[k].catch(function(){ delete P[k]; }); }); }
   function go(id){ if(W.entry) return; var e=E.filter(function(x){return x.id===id;})[0]; if(!e) return;
-    W.entry=id; W.t0=performance.now(); hold=e.ext&&!e.cmd?IN_EXT:(e.at||e.to)?OUT:null; progress(e); document.getElementById('wst-n').textContent=e.t; S.classList.add('go'); S.scrollTop=0;
-    var s=document.createElement('script'); s.src=window.__WSTJS; s.onerror=function(){ window.__showError('程序没有载入，请检查网络后重试。'); document.getElementById('wst-slow').style.display='block'; }; document.body.appendChild(s);
+    W.entry=id; W.t0=performance.now(); hold=e.ext&&!e.cmd?IN_EXT:e.cmd?OUTC:(e.at||e.to)?OUT:null; progress(e); early(e); document.getElementById('wst-n').textContent=e.t; S.classList.add('go'); S.scrollTop=0;
+    var s=document.createElement('script'); s.src=window.__WSTJS; s.onerror=function(){ window.__showError('程序没有载入，请检查网络后重试。'); document.getElementById('wst-slow').style.display='block'; }; var put=function(){ if(s){ document.body.appendChild(s); s=null; } }; if(W.room){ W.up=put; setTimeout(put,200); } else put();   // the program keeps the page busy for seconds: the worker has to be up before it
     setTimeout(function(){ document.getElementById('wst-slow').style.display='block'; },45000); }
   document.getElementById('wst').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) go(b.dataset.e); });
   var z=(/[?&]z=(\w+)/.exec(location.search)||[])[1]; if(z) setTimeout(function(){go(z);},0);

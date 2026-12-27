@@ -1,183 +1,116 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>素材署名与许可</title><style>body{background:#15202a;color:#e8ecf0;font:14px/1.55 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a{color:#c9b27a}</style><h1>素材署名与许可</h1><p>玩家角色：人体模型 “Joe | Realistic Human 3D Model”，作者 Arjun P Krishna（CC BY 4.0，有改动）；站立动作 100STYLE，作者 Ian Mason、Sebastian Starke、Taku Komura（CC BY 4.0，有改动）；行走和跑步动作 Quaternius（CC0）。其余素材见下。</p><pre># Credits - third-party assets
-
-The game is public: only CC0 / CC-BY material is used (never NC, paid or unclear licences). Every downloaded file is kept as
-untrusted data in its own directory;
-`tools/topside_detail/bake_sourced.py` parses only its geometry (no code is executed) and writes `src/topside_detail/sourced.js`
-(positions/normals/indices only: no texture, no extra draw call - parts are mapped onto the surrender table's flat materials).
-
-## Shipped
-
-### The player's own sailor (`assets/avatar/`, 2026-12-26)
-
-- "Joe | Realistic Human 3D Model" by Arjun P Krishna, CC BY 4.0, <a href="https://sketchfab.com/3d-models/2a108401fe5547409a3ad666b9b7d6b3" rel="noopener noreferrer">https://sketchfab.com/3d-models/2a108401fe5547409a3ad666b9b7d6b3</a> -&gt; head, hands, shoes, T-shirt neck (reduced, shoes made black, own skeleton)
-- "100STYLE Dataset" by Ian Mason, Sebastian Starke, Taku Komura, CC BY 4.0, <a href="https://zenodo.org/records/8127870" rel="noopener noreferrer">https://zenodo.org/records/8127870</a> -&gt; standing (Neutral, idle), moved to our skeleton
-- "Universal Animation Library (Standard)" by Quaternius, CC0 1.0, <a href="https://opengameart.org/content/universal-animation-library" rel="noopener noreferrer">https://opengameart.org/content/universal-animation-library</a> -&gt; walk and run, moved to our skeleton
-- White jumper, trousers, white hat: project-made (`tools/avatar/make/`, cloth simulated in Blender).
-
-
-## Textures (CC0, shipped as one packed image)
-
-| Use | Source | Licence | Changes |
-|---|---|---|---|
-| `assets/look/close_detail.jpg` (route close-range wear: chipped-paint mask + film-edge gradient, src/look/wear.js) | <a href="https://ambientcg.com/a/PaintedMetal012" rel="noopener noreferrer">https://ambientcg.com/a/PaintedMetal012</a> ("Painted Metal 012") and <a href="https://ambientcg.com/a/PaintedMetal007" rel="noopener noreferrer">https://ambientcg.com/a/PaintedMetal007</a> ("Painted Metal 007") | ambientCG (Lennart Demes) | CC0 1.0 | 1K colour maps -&gt; 512 px chip masks, merged, made tileable, blurred gradient packed into G/B (tools/pack_close_detail.py; r14 replaced the r13 Poly Haven sources) | - |
-
-| Prop (where) | Source (URL) | Author | Licence | Changes | SHA-256 of the download |
-|---|---|---|---|---|---|
-| Fountain pen x3 (R15 surrender table, 01 deck) | <a href="https://poly.pizza/m/0nyBBKNmXnr" rel="noopener noreferrer">https://poly.pizza/m/0nyBBKNmXnr</a> ("Fountain pen") | Poly by Google | CC-BY 3.0 (<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">https://creativecommons.org/licenses/by/3.0/</a>) | rescaled to 145 mm, parts mapped to flat black/chrome, no texture | `447d216227340d20d9e7b0fb5afe10ae2a481bae96dc9f1e6935b273840c5664` |
-| Ink bottle (R15 surrender table) | <a href="https://poly.pizza/m/mvIEvKJnmZ" rel="noopener noreferrer">https://poly.pizza/m/mvIEvKJnmZ</a> ("Ink pen") | scaranto | CC0 1.0 | only the ink pot kept (quill feather removed), rescaled to 62 mm, dark glass | `704351ea9c8439e00f4adc84d0318b0f82d3b2f1f6bfd8b6586904edfdf6130a` |
-| Book, lying flat (R1 wardroom lounge table) | <a href="https://poly.pizza/m/LC0w7VI75u" rel="noopener noreferrer">https://poly.pizza/m/LC0w7VI75u</a> ("Book") | Quaternius | CC0 1.0 | rescaled to 24 cm, base colour only (no texture), baked to `assets/interiors/props_wardroom.json` | `0461522b4eca8b48f18338a0378e3f74ad23847be1a252282cf59be9b688d859` |
-| Row of 6 books (R1 wardroom aft sideboard; R2 captain's bookcase) | <a href="https://poly.pizza/m/dxt7dETAy9" rel="noopener noreferrer">https://poly.pizza/m/dxt7dETAy9</a> ("Books") | CreativeTrio | CC0 1.0 | rescaled to 32 cm, one muted cloth colour per book, no texture | `beb13bec381d4a95cbcd8f174791c767f53c5d768117505c13fcee472890b4bf` |
-| Desk fan (R1 wardroom aft sideboard) | <a href="https://poly.pizza/m/OlTLyyXoXY" rel="noopener noreferrer">https://poly.pizza/m/OlTLyyXoXY</a> ("Desk Fan") | CreativeTrio | CC0 1.0 | rescaled to 30 cm, base colours only | `0b7abb4832c96c748a0bf23ca58a553bd4239eb6cf251da4cf4a2e98f325ec13` |
-| Typewriter (R2 captain's desk, `assets/interiors/props_captain.json`) | <a href="https://poly.pizza/m/0lfEqzVkp8a" rel="noopener noreferrer">https://poly.pizza/m/0lfEqzVkp8a</a> ("Typewriter") | jeremy | CC-BY 3.0 (<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">https://creativecommons.org/licenses/by/3.0/</a>) | rescaled to 34 cm, base colours only | `33298116fab60ff8ec46b38f6ed12be3a0a2c8fb9825600992d8881716e5addb` |
-| Cotton canvas weave: mattress covers, pillowcases, mattress-side ticking (R7c crew berthing, `assets/interiors/tex/cotton_*.jpg`, `ticking_c.jpg`) | <a href="https://ambientcg.com/a/Fabric032" rel="noopener noreferrer">https://ambientcg.com/a/Fabric032</a> ("Fabric 032") | ambientCG (Lennart Demes) | CC0 1.0 | 1K JPG set downsized to 512 px (colour contrast x0.55, normal strength x0.5); the ticking albedo = the same colour map x navy stripes (own derivative) | zip `d52dff13a089a05cbf53f4790eb7059742eb76c6927f584fdaa483eb0059b6f7` |
-| Grey wool weave: folded blankets (R7c crew berthing, `assets/interiors/tex/wool_*.jpg`) | <a href="https://ambientcg.com/a/Fabric031" rel="noopener noreferrer">https://ambientcg.com/a/Fabric031</a> ("Fabric 031") | ambientCG (Lennart Demes) | CC0 1.0 | 1K JPG set downsized to 512 px, tinted blue-grey by vertex colour | zip `66a14ac501a3c238be3fca856415fc02a9e6e061478632fb597d14df8d003b92` |
-| Black leather grain: upholstery of the captain's in-port cabin (R8, `assets/interiors/tex/leather_*.jpg`) | <a href="https://ambientcg.com/a/Leather030" rel="noopener noreferrer">https://ambientcg.com/a/Leather030</a> ("Leather 030") | ambientCG (Lennart Demes) | CC0 1.0 | 1K JPG set downsized to 512 px, tinted brown by vertex colour | zip `0cdd772843bcaefb15fcec99b49c8d6436ab2f1535f39bf3a00ae65bc1e2aa06` |
-| Short-pile carpet: captain's cabin rug (R8, `assets/interiors/tex/rug_*.jpg`) | <a href="https://ambientcg.com/a/Carpet012" rel="noopener noreferrer">https://ambientcg.com/a/Carpet012</a> ("Carpet 012") | ambientCG (Lennart Demes) | CC0 1.0 | 1K JPG set downsized to 512 px, tinted navy by vertex colour | zip `f5c459f278a3b50dc5c2bf535b8c3b6fd4bb6fc458c836b64023961b167fe4f6` |
-| Captain's cabin black leather settee + club chair x2 (R11; modelled in Blender from NHHC NH 54894, `tools/interiors/blend/make_club_suite.py`, ~3.6k + 2.2k tris, leather = Leather030 1k; replaces the R10 Ottoman_01 kitbash) | <a href="https://ambientcg.com/a/Leather030" rel="noopener noreferrer">https://ambientcg.com/a/Leather030</a> | ambientCG (Lennart Demes) | CC0 1.0 | graded black-brown | zip `0cdd772843bcaefb15fcec99b49c8d6436ab2f1535f39bf3a00ae65bc1e2aa06` |
-| Pilot-house helm console + telegraph stands paint layer (R14, `assets/look/pilot_paint.jpg`, src/pilot_props.js) | <a href="https://ambientcg.com/a/PaintedMetal002" rel="noopener noreferrer">https://ambientcg.com/a/PaintedMetal002</a> ("Painted Metal 002", Color map) | ambientCG (Lennart Demes) | CC0 1.0 | luminance only, 512 px greyscale JPG (53 KB), contrast-reduced to a +-7 % paint value variation; triplanar in object space + micro bump; helm/telegraph MODELS are procedural (museum photos 11_47_19 / 11_48_36, see file header) |
-| Wood grain: captain's cabin wall shelf (R11, `fur_wshelf_*`) | <a href="https://ambientcg.com/a/Wood049" rel="noopener noreferrer">https://ambientcg.com/a/Wood049</a> ("Wood 049") | ambientCG (Lennart Demes) | CC0 1.0 | 1K JPG set, graded darker | zip `74ec51bcf5ddfc2e9af6205dc5cbcc90ad51c22117e013ff8b1c7258f8ecbc69` |
-| Captain's cabin dining + desk chairs x5 (R9; 22k -&gt; 2.4k tris) | <a href="https://polyhaven.com/a/dining_chair_02" rel="noopener noreferrer">https://polyhaven.com/a/dining_chair_02</a> ("Dining Chair 02") | James Ray Cock / Poly Haven | CC0 1.0 | graded, resized, simplified | same |
-| Captain's cabin desk (R9; steel office desk, 6k tris) | <a href="https://polyhaven.com/a/metal_office_desk" rel="noopener noreferrer">https://polyhaven.com/a/metal_office_desk</a> ("Metal Office Desk") | Ulan Cabanilla / Poly Haven | CC0 1.0 | graded olive-grey, resized to 0.763 m height, simplified | same |
-| Captain's cabin low table + side table (R9) | <a href="https://polyhaven.com/a/small_wooden_table_01" rel="noopener noreferrer">https://polyhaven.com/a/small_wooden_table_01</a> ("Small Wooden Table 01") | Ulan Cabanilla / Poly Haven | CC0 1.0 | graded, scaled (1.1 x 0.5 m; side table 0.55 x 0.48 m), simplified | same |
-| Captain's cabin books (R10: 40 volumes on the two wall shelves, regraded brown / dark blue, ~120 tris each) | <a href="https://polyhaven.com/a/book_encyclopedia_set_01" rel="noopener noreferrer">https://polyhaven.com/a/book_encyclopedia_set_01</a> ("Book Encyclopedia Set 01") | John Malcolm / Poly Haven | CC0 1.0 | simplified, two rows, re-graded | same |
-| Captain's cabin wall shelves (R10; built in Blender, wood texture from wooden_bookshelf_worn) | <a href="https://polyhaven.com/a/wooden_bookshelf_worn" rel="noopener noreferrer">https://polyhaven.com/a/wooden_bookshelf_worn</a> | Ulan Cabanilla / Poly Haven | CC0 1.0 | wood texture graded walnut | same |
-| Wardroom (WARDROOM-FURN R1, `assets/interiors/props_wfurn.*`, `tex/wf_*`): 107 metal officers' chairs + 2 armchairs, 7 table pedestal sets, 2 transom settees, 3 steel sideboards, 18 box lights, director tube, drinking fountain, 2 bookcases, coffee urns, silver, china, plants - modelled in Blender 4.2 to the photos / film (no matching online model: Poly Haven 522 models searched, nearest SchoolChair_01 = modern plastic shell; no Sketchfab token) by `tools/interiors/wfurn/make_*.py`; deck, book, leaf and china textures drawn by `make_tex_1224.py`; Cycles AO baked to vertex colours | project-made (evidence: NARA film 428-NPC-14431, USS Missouri 1945; Iowa BB-61 26 Oct 1944, ww2online 2011.102.292; NARA 80-G-K-6582; Booklet of General Plans BS-391C) | - | - | textures below | - |
-| Wardroom green baize table covers (7; Blender cloth sim of a fitted cover over the real 1.0 m tops; gold braid festoon drawn to NARA 80-G-K-6582) | <a href="https://ambientcg.com/a/Fabric034" rel="noopener noreferrer">https://ambientcg.com/a/Fabric034</a> ("Fabric 034", felt) | ambientCG (Lennart Demes) | CC0 1.0 | 1K set graded bottle green, 512 px; skirt tile with the braid drawn by `make_tex.py` | - |
-| Wardroom chair / settee leatherette (dark oxblood) | <a href="https://ambientcg.com/a/Leather030" rel="noopener noreferrer">https://ambientcg.com/a/Leather030</a> ("Leather 030") | ambientCG (Lennart Demes) | CC0 1.0 | graded, 512 px | - |
-| Wardroom steam-table counter, urns, pulls (brushed steel, inspector case 72) | <a href="https://ambientcg.com/a/Metal009" rel="noopener noreferrer">https://ambientcg.com/a/Metal009</a> | ambientCG (Lennart Demes) | CC0 1.0 | graded, 256 / 512 px | - |
-| Wardroom ship's clock | <a href="https://polyhaven.com/a/wall_clock" rel="noopener noreferrer">https://polyhaven.com/a/wall_clock</a> ("Wall Clock") | Poly Haven | CC0 1.0 | brand mark painted out, chrome bezel re-graded to a black case, 0.30 m, 1.4k tris | - |
-| Wardroom lounge low table | <a href="https://polyhaven.com/a/small_wooden_table_01" rel="noopener noreferrer">https://polyhaven.com/a/small_wooden_table_01</a> ("Small Wooden Table 01") | Ulan Cabanilla / Poly Haven | CC0 1.0 | scaled 1.10 x 0.61 x 0.465 m, graded, simplified to 900 tris | - |
-| Canvas sea bag, lying (R4 berthing: on a bunk and under the racks) | <a href="https://poly.pizza/m/rysPhwuIP4" rel="noopener noreferrer">https://poly.pizza/m/rysPhwuIP4</a> ("Duffel Bag") | accidentallyc | CC0 1.0 | rescaled to 66 cm, recoloured to undyed canvas, matte | `f07fd9fdb43d0a4cf1eec1ae60f5752165367d104a27f4aeb508d5ecca9812aa` |
-
-Attribution lines (CC-BY 3.0): "Fountain pen" by Poly by Google, licensed CC-BY 3.0 (<a href="https://poly.pizza/m/0nyBBKNmXnr" rel="noopener noreferrer">https://poly.pizza/m/0nyBBKNmXnr</a>); "Typewriter" by jeremy, licensed CC-BY 3.0 (<a href="https://poly.pizza/m/0lfEqzVkp8a" rel="noopener noreferrer">https://poly.pizza/m/0lfEqzVkp8a</a>); all modified (scaled, re-coloured). (R7c: the online CC-BY pillow was dropped: the pillows are now generated soft shapes with the CC0 cotton texture.)
-
-Interiors props (`src/interiors/props_*.js`): everything else (cups, saucers, pots, urns, trays, ashtrays, clocks, fans, frames, desk, bunk ...) is procedural and project-made; the 6 online items above are baked by `tools/interiors/bake_props.py` into `assets/interiors/props_&lt;room&gt;.json` (lazy, fetched with the room, never in the first load).
-
-## Kit parts, set A (`assets/kita/`, 2026-12-25)
-
-All adapted: re-scaled, re-coloured, reduced and re-baked. The other kit-A parts are project-made.
-
-- "Navy Chair Emeco 1006" by Cyril Demetrius (oyez), CC BY 4.0, <a href="https://sketchfab.com/3d-models/navy-chair-emeco-1006-cc17b6d209ff408e8459442660747293" rel="noopener noreferrer">https://sketchfab.com/3d-models/navy-chair-emeco-1006-cc17b6d209ff408e8459442660747293</a> -&gt; `kit_chair_navy`
-- "Steelcase Tanker Desk" by galina3d (lena-wachs), CC BY 4.0, <a href="https://sketchfab.com/3d-models/steelcase-tanker-desk-99877819505c44a4b7e2b72a61f68b34" rel="noopener noreferrer">https://sketchfab.com/3d-models/steelcase-tanker-desk-99877819505c44a4b7e2b72a61f68b34</a> -&gt; `kit_desk_steel`
-- "Burlap Sack" by Clockwork Creations, CC BY 4.0, <a href="https://sketchfab.com/3d-models/burlap-sack-e3b01fcc08e745758e65b1a997d52bf2" rel="noopener noreferrer">https://sketchfab.com/3d-models/burlap-sack-e3b01fcc08e745758e65b1a997d52bf2</a> -&gt; `kit_sack_a`
-- "Underwood Typewriter Vintage Free Raw Scan" by Jordan F, CC BY 4.0, <a href="https://sketchfab.com/3d-models/underwood-typewriter-vintage-free-raw-scan-4c5e323a09e44c2f909a04c64c0c2cca" rel="noopener noreferrer">https://sketchfab.com/3d-models/underwood-typewriter-vintage-free-raw-scan-4c5e323a09e44c2f909a04c64c0c2cca</a> -&gt; `kit_typewriter`
-- "Lowpoly Tools - Free Download" by Loïc Norgeot, CC BY 4.0, <a href="https://sketchfab.com/3d-models/lowpoly-tools-free-download-e60923b56a3849bf8f74fa51f6c849f8" rel="noopener noreferrer">https://sketchfab.com/3d-models/lowpoly-tools-free-download-e60923b56a3849bf8f74fa51f6c849f8</a> -&gt; `kit_tool_board`
-- "Pipe Wrench" by Francesco Coldesina, CC BY 4.0, <a href="https://sketchfab.com/3d-models/pipe-wrench-bed49123b1f741d5a9ac0fd72deacfd6" rel="noopener noreferrer">https://sketchfab.com/3d-models/pipe-wrench-bed49123b1f741d5a9ac0fd72deacfd6</a> -&gt; `kit_tool_board`
-- "Ball Peen Hammer PBR" by artssionate, CC BY 4.0, <a href="https://sketchfab.com/3d-models/ball-peen-hammer-pbr-9f79f47d9b664f238bd7eac5781a5ed0" rel="noopener noreferrer">https://sketchfab.com/3d-models/ball-peen-hammer-pbr-9f79f47d9b664f238bd7eac5781a5ed0</a> -&gt; `kit_tool_board`
-- Poly Haven, CC0: `metal_trash_can` -&gt; `kit_waste_can_galv`; textures `plywood` (crates, battens, grating), `hessian_380` (`kit_sack_stack`)
-
-## Downloaded, evaluated, NOT shipped
-
-R9 furniture sources searched for the captain's cabin (Poly Haven API category 'furniture', 85 models listed; Sketchfab/CGTrader/OpenGameArt results seen via web search were paid/unclear/low-poly and not used): evaluated and NOT used: `vintage_cabinet_01` (61k-tri Victorian hutch, glass-door display cabinet like the museum's but too heavy/ornate), `mid_century_lounge_chair` (1950s swivel), `Sofa_01/sofa_03/ArmChair_01/GreenChair_01` (Victorian/rococo), `wooden_table_02`, `WoodenTable_01`, `dining_table`, `wooden_display_shelves_01`, `Shelf_01`. Hand-built from boxes/lathes (no usable asset): the dining table keeps the lab's steel pedestal (fixed mess-table style, 推测) + generated cloth; the desk accessories (typewriter, phone, lamp, ashtray, clock, picture frames, books).
-R8: Poly Haven CC0 models evaluated and NOT shipped: `throw_pillows_01` (patterned decorative cushions, ~MB class, no decimation tool available offline), `round_spectacles` + `binder_notebook` (about 2 MB with textures; our own 600-triangle wire glasses and the textured open book are used). The open book's printed pages are a generated canvas texture (no asset). R8 soft goods (pillow/cushion/folded blanket/table cloth/rug geometry) are procedural geometry + the CC0 textures above.
-R7c (owner: no procedural clothes): hung garments REMOVED; the poly.pizza garments found (T-shirt / T Shirt / Jacket Polygonal Mind CC0 / Hoodie Quaternius CC0 / Man) are stylised or modern and were not shipped; Poly Pizza f60emm1Xkas (Pillow, Poly by Google, CC-BY) used in R7/R7b was replaced by the soft pillow; ambientCG Fabric087 / 019 / 080 / 036 / 032 were looked at (checked, knit, plaid, linen): only Fabric032 and Fabric031 ship.
-
-Poly Pizza 7n1vrlFN0GH (life preserver, Poly by Google, CC-BY 3.0: the in-house fittings-lab `life_ring_30in` is used instead, already in the build),
-9thIiDWph_b (bright-blue fountain pen, CC-BY: wrong colour), 9u6O3jg_mSc (hose wheel, 3.9 MB / 58k tris: too heavy, garden reel), qXBsZPAaYQ (garden hose reel: not a 1945 Navy fitting),
-Pc8dM9Ja4V (Quaternius wine bottle, CC0: not an ink bottle). Interiors round: Poly Pizza fIuM_PW5prV (paper take-away cup: wrong era), M2sVC8jbmi (Kenney low-poly cup: own cup used), 3pxNWuQ-iii (brown teapot: silver tea service is procedural), OMzty7kxKo (magazine mesh: odd shape), dwZRvbXlAus / 5gAoMR2YHs3 (clocks: own ship's clock), 4jf7PTHIMTe (frame only), a6kuHAjWdYP (paper pile, baked but unused), 0wEEWpFFmdd (typewriter, 6.4k tris: too heavy), 4ScdjC1wytg / uJDWrSJGVH (desk lamps: modern / robot-like), 1L9oJAw6nY2 / 7DX3ew0PIA (phones: smartphone / box). R4 round: Poly Pizza 8HpfK72JHLo / bsp0Uzr6cSI (hammocks, Poly by Google CC-BY: sling / parachute shapes, not a lashed roll: own roll is procedural), eeKk3ObCbf (Polygonal Mind 'Jacket' CC0: not a life jacket), fcE0hQK7uEt (gunny sack CC-BY, 86 tris: too crude), VRfAODZ0Xk (Quaternius bag CC0: lumpy), 5HGIMbKF6-0 (cushion CC-BY: own pillow used); Poly Pizza search for boots, shoes, buckets, mops, blankets, hangers returned nothing usable (search rate-limited), so shoes, pails, swabs, blankets, hammock rolls, kapok vests, ditty boxes, caps and hung garments are procedural. Sick-bay round (evaluated, nothing shipped: the sick bay lab room is not fitted yet): Quaternius First Aid Kit Hp80p6148W / wP00rePSRD (CC0: black plastic case / red-cross bag, modern look), MilkAndBanana Mixing Bowl 8TzJ3FF2ow + Serving Bowl 3T563uwrc2 (CC0, enamel basin candidates), Poly by Google Crutches 2V9ccKGCo-r + Bandage 1NDBCuuP_W4 (CC-BY), MilkAndBanana Lotion Bottle 0DrOqa1GJ7 (CC0, pump bottle: modern), Mark Kernohan Cot fGlFPYb8CCg (CC-BY, reads as a baby crib), Steve B camp bed 6vGMR1wUzfi (CC-BY, 173 KB), Don Carson Potion Bottle dOREefQfDQu (CC-BY, fantasy). Not used, not bundled.
-
-## In-house (no licence issue)
-
-Fittings-lab GLBs (`life_ring_30in`, `fire_hose_rack_plug`, `sp_phone_jackbox`) and every procedural prop are project-made.
-
-R10 captain's cabin (PM review of R9): searched/evaluated for upholstered club chair + settee (period, black leather per NHHC NH 54894): Poly Haven ArmChair_01 / Sofa_01 (Louis XV; rendered, anachronistic, thin double-sided shell), sofa_03, GreenChair_01, mid_century_lounge_chair, BarberShopChair_01 - not used; built from Ottoman_01 pieces (CC0) in Blender instead. Books: Poly Haven book_encyclopedia_set_01 used; decorative_book_set_01 has no glTF/gltf-capable download. Tablecloth: no suitable pre-made cloth model exists for this table -&gt; Blender cloth simulation (tools/blend cloth_table.py) of a plain sheet over the actual table (no texture beyond the existing ambientCG cotton CC0 set). Wall shelf: no bulkhead-mounted ship shelf asset found on Poly Haven (shelves category = free-standing furniture) -&gt; modelled in Blender (planks + fiddle rails + brackets) with the Poly Haven wood texture.
-
-R11 wardroom chairs: searched Poly Haven seating (ArmChair_01, WoodenChair_01, painted_wooden_chair_01/02, dining_chair_02, GreenChair_01, Sofa_01/03, mid_century_lounge_chair, modern_arm_chair_01, chinese_armchair): none is a plain 1940s wooden armchair with leather seat + back (Victorian/ornate/modern/painted-farmhouse), Sketchfab needs an API token (none provided) -&gt; modelled in Blender to the photo.
-
-R12 (captain's cabin + pilot house): club suite leather wear = procedural shader in `src/interiors/props_captain.js` (creases/rub/sheen, no new asset) + Blender sag/pillowing in `tools/interiors/blend/make_club_suite.py` (reference NHHC NH 54894: creased, polished-edge black leather). Coffee table = same CC0 Poly Haven `small_wooden_table_01` (Ulan Cabanilla), now 1.8k tris / 1k textures so the apron, turned legs and stretchers read; period/placement of a low table = 推测 (R9 evidence file). Pilot-house helm wheel + engine-order telegraph stands (`src/pilot_props.js`) are built procedurally from museum photos (refs-files: commons_museum 2021-10-11_11_47_19 / _11_48_36 Interior of the bridge of USS Missouri, Ford Island; owner_visit ov52) - no third-party asset, canvas-generated wood grain and dial faces; no dial lettering is drawn (none evidenced).
-
-
-## Kit parts, set B (`assets/kitb/`, 2026-12-25)
-
-All 32 parts are project-made (sources in `tools/kit_b/`, references per part in `src/kit/kit_b.json`); no third-party mesh. Paint scratch detail: ambientCG "Painted Metal 002", CC0 1.0. Paper print is our own unreadable strokes.
-
-## Kit parts, set C (`assets/kitc/`, 2026-12-25)
-
-All 38 parts are project-made (sources in `tools/kit_c/`, references per part in `src/kit/kit_c.json`); no third-party mesh. Dial faces and plates are drawn by `tools/kit_c/make_art.py` with the URW Nimbus Sans fonts (pictures only, no font file shipped). Paint scratch detail: ambientCG "Painted Metal 002", CC0 1.0.
-
-Whole-ship armory (kit parts `kit_rifle_rack_8`, `kit_rifle_rack_12`, `kit_pistol_rack`): rifle "Low-Poly M1903a1 Springfield" (<a href="https://sketchfab.com/3d-models/low-poly-m1903a1-springfield-0052cbffd7ab419a831e090086532763" rel="noopener noreferrer">https://sketchfab.com/3d-models/low-poly-m1903a1-springfield-0052cbffd7ab419a831e090086532763</a>) and pistol "Low-Poly M1911" (Sketchfab 117f542d21954ae0a59afaedadcff338), both by TastyTony, licence CC BY 4.0; changed: scaled to the real length, fewer triangles, own materials and baked textures. Racks: project-made, form inferred.
-
-Kit B armory parts (`kit_rifle_rack_m1`, `kit_armorer_bench`, `kit_pistol_locker`): rifle "Low-Poly M1 Garand" (Sketchfab 30724a9a60bd4e1da53f40f4b06ea07e) and pistol "Low-Poly M1911" (Sketchfab 117f542d21954ae0a59afaedadcff338), both by TastyTony, licence CC BY 4.0; changed: scaled to the real length, fewer triangles, own materials and baked textures. Rack, bench and locker: project-made, form inferred.
-
-### Kit B: Food from ready-made scans (2026-12-27)
-
-Meshes reduced and combined, colours adjusted, pictures baked to at most 1k. All CC BY 4.0 unless noted.
-
-- "Lamb in carcass" by carlos.moreno.g, <a href="https://sketchfab.com/3d-models/lamb-in-carcass-adb2a798b502428d8cbe3a092b23aa74" rel="noopener noreferrer">https://sketchfab.com/3d-models/lamb-in-carcass-adb2a798b502428d8cbe3a092b23aa74</a> -&gt; beef quarters of `kit_meat_rail`, `kit_meat_rail_b`, `kit_meat_rail_c`, `kit_meat_rail_d` (split half cut in quarters, scaled and recoloured to beef)
-- "Whole Hanging Lamb Carcass Low Poly 3D Model" by hkg3t40, <a href="https://sketchfab.com/3d-models/whole-hanging-lamb-carcass-low-poly-3d-model-b25e4f72606a4b1a9e8b966147619d59" rel="noopener noreferrer">https://sketchfab.com/3d-models/whole-hanging-lamb-carcass-low-poly-3d-model-b25e4f72606a4b1a9e8b966147619d59</a> -&gt; lambs of `kit_meat_rail`, `kit_meat_rail_b`, `kit_meat_rail_c`, `kit_meat_rail_d`
-- "Brick Bread [Photogrammetry]" by hoxsvl, <a href="https://sketchfab.com/3d-models/brick-bread-photogrammetry-c8afcf1283e540e7ab952cfd544c9193" rel="noopener noreferrer">https://sketchfab.com/3d-models/brick-bread-photogrammetry-c8afcf1283e540e7ab952cfd544c9193</a> -&gt; `kit_loaves_b`, `kit_bread_rack_b`
-- "Russet Potato" by Meerschaum Digital (meerschaumdigital), <a href="https://sketchfab.com/3d-models/russet-potato-de02148574c5434e80187d35378d1b8a" rel="noopener noreferrer">https://sketchfab.com/3d-models/russet-potato-de02148574c5434e80187d35378d1b8a</a> -&gt; `kit_spud_locker`
-- "Cabbage" by Meerschaum Digital, <a href="https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b" rel="noopener noreferrer">https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b</a> -&gt; `kit_crate_cabbage`
-- "Carrot" by Meerschaum Digital, <a href="https://sketchfab.com/3d-models/carrot-4cfcef5d26834657a0e1204d2ff32523" rel="noopener noreferrer">https://sketchfab.com/3d-models/carrot-4cfcef5d26834657a0e1204d2ff32523</a> -&gt; `kit_crate_carrot`
-- "Onion 03 - Photogrammetry 3D Scan" by ScanWOW.com (scanwow), <a href="https://sketchfab.com/3d-models/onion-03-photogrammetry-3d-scan-bffe9a08c111477b849998fb9fd608c5" rel="noopener noreferrer">https://sketchfab.com/3d-models/onion-03-photogrammetry-3d-scan-bffe9a08c111477b849998fb9fd608c5</a> -&gt; `kit_crate_onion`
-- "Old burlap bag photo scan" by Teilor Andersen (teilorandersen), <a href="https://sketchfab.com/3d-models/old-burlap-bag-photo-scan-d52b9c947f994d528e872f71a1cabba1" rel="noopener noreferrer">https://sketchfab.com/3d-models/old-burlap-bag-photo-scan-d52b9c947f994d528e872f71a1cabba1</a> -&gt; sacks of `kit_spud_locker`, `kit_sack_stack_b`
-- Poly Haven `cement_bag`, CC0 -&gt; form of the bags in `kit_flour_stack`, `kit_sack_stack_b`
-</pre><pre># Sounds (#77)
-
-Every recorded sound in `assets/sfx/` comes from a **CC0 1.0 (public domain dedication)** recording on Freesound.
-The licence was checked on each sound's page when it was downloaded (2026-12-15). CC0 needs no attribution;
-the authors are credited here anyway. Nothing else is used: no CC-BY-NC or unlicensed material; the ship's bell and the
-general alarm are synthesised in `src/audio.js` (the synthesised boatswain's pipe there is only the fallback until `pipe.m4a` has loaded).
-
-| Game file(s) | Source recording (author) | Licence |
-|---|---|---|
-| `amb_deck.m4a` | [waves and wind.mp3 by soundmary](<a href="https://freesound.org/people/soundmary/sounds/196638/" rel="noopener noreferrer">https://freesound.org/people/soundmary/sounds/196638/</a>) | CC0 1.0 |
-| `amb_gulls.m4a` | [harbour, seagulls-48k.wav by Further_Roman](<a href="https://freesound.org/people/Further_Roman/sounds/208074/" rel="noopener noreferrer">https://freesound.org/people/Further_Roman/sounds/208074/</a>) | CC0 1.0 |
-| `amb_vent.m4a` | [low_machine_hum.wav by Foxicity](<a href="https://freesound.org/people/Foxicity/sounds/587617/" rel="noopener noreferrer">https://freesound.org/people/Foxicity/sounds/587617/</a>) | CC0 1.0 |
-| `amb_mach.m4a` | [ferry engine room2.wav by mrmayo](<a href="https://freesound.org/people/mrmayo/sounds/74915/" rel="noopener noreferrer">https://freesound.org/people/mrmayo/sounds/74915/</a>) | CC0 1.0 |
-| `step_wood.m4a` | [Footsteps - Wood Deck, Sneakers.WAV by PMarcy](<a href="https://freesound.org/people/PMarcy/sounds/399309/" rel="noopener noreferrer">https://freesound.org/people/PMarcy/sounds/399309/</a>) | CC0 1.0 |
-| `step_steel.m4a` | [FOLEY_Footsteps_Metal_001.wav by conleec](<a href="https://freesound.org/people/conleec/sounds/148462/" rel="noopener noreferrer">https://freesound.org/people/conleec/sounds/148462/</a>) | CC0 1.0 |
-| `step_grate.m4a` | [Metal Grate Running by Oilcan03](<a href="https://freesound.org/people/Oilcan03/sounds/786977/" rel="noopener noreferrer">https://freesound.org/people/Oilcan03/sounds/786977/</a>) | CC0 1.0 |
-| `step_tile.m4a` | [Footsteps on Tiles.wav by RutgerMuller](<a href="https://freesound.org/people/RutgerMuller/sounds/50725/" rel="noopener noreferrer">https://freesound.org/people/RutgerMuller/sounds/50725/</a>) | CC0 1.0 |
-| `door.m4a` | [Heavy steal door closing and locking.WAV by Sandermotions](<a href="https://freesound.org/people/Sandermotions/sounds/275441/" rel="noopener noreferrer">https://freesound.org/people/Sandermotions/sounds/275441/</a>) | CC0 1.0 |
-| `ladder.m4a` | [Metal Staircase Steps by Arcorias](<a href="https://freesound.org/people/Arcorias/sounds/770804/" rel="noopener noreferrer">https://freesound.org/people/Arcorias/sounds/770804/</a>) | CC0 1.0 |
-| `amb_crowd.m4a` | [geroezemoes.wav by gecop](<a href="https://freesound.org/people/gecop/sounds/640254/" rel="noopener noreferrer">https://freesound.org/people/gecop/sounds/640254/</a>) | CC0 1.0 |
-| `amb_rig.m4a` | [Storm wind whistling through harbour boat masts.wav by dangale](<a href="https://freesound.org/people/dangale/sounds/463373/" rel="noopener noreferrer">https://freesound.org/people/dangale/sounds/463373/</a>) | CC0 1.0 |
-| `amb_lap.m4a` | [boat knocks fiberglass water laps on hull.flac by kyles](<a href="https://freesound.org/people/kyles/sounds/637206/" rel="noopener noreferrer">https://freesound.org/people/kyles/sounds/637206/</a>) | CC0 1.0 |
-| `amb_boat.m4a` | [120722 Motorboat, pass bys, distant, waves on dock, lake cottage, waterskiing.mp3 by TRP](<a href="https://freesound.org/people/TRP/sounds/616532/" rel="noopener noreferrer">https://freesound.org/people/TRP/sounds/616532/</a>) | CC0 1.0 |
-| `launch.m4a` | [120722 Motorboat, pass bys, distant, waves on dock, lake cottage, waterskiing.mp3 by TRP](<a href="https://freesound.org/people/TRP/sounds/616532/" rel="noopener noreferrer">https://freesound.org/people/TRP/sounds/616532/</a>) (a 16 s pass-by, same recording as `amb_boat.m4a`) | CC0 1.0 |
-| `amb_flag.m4a` | [180219 Flag flapping in wind, noisy BAHAMAS.flac by TRP](<a href="https://freesound.org/people/TRP/sounds/572258/" rel="noopener noreferrer">https://freesound.org/people/TRP/sounds/572258/</a>) | CC0 1.0 |
-| `step_nonskid.m4a` | [Footsteps on concrete by florianreichelt](<a href="https://freesound.org/people/florianreichelt/sounds/459964/" rel="noopener noreferrer">https://freesound.org/people/florianreichelt/sounds/459964/</a>) | CC0 1.0 |
-| `creak.m4a` | [ship_creak.mp3 by Walter_Odington](<a href="https://freesound.org/people/Walter_Odington/sounds/31574/" rel="noopener noreferrer">https://freesound.org/people/Walter_Odington/sounds/31574/</a>) | CC0 1.0 |
-| `horn_a.m4a` | [Ship Horn Distant.wav by oddbro2020](<a href="https://freesound.org/people/oddbro2020/sounds/541608/" rel="noopener noreferrer">https://freesound.org/people/oddbro2020/sounds/541608/</a>) | CC0 1.0 |
-| `horn_b.m4a` | [ship horn.wav by monotraum](<a href="https://freesound.org/people/monotraum/sounds/208714/" rel="noopener noreferrer">https://freesound.org/people/monotraum/sounds/208714/</a>) | CC0 1.0 |
-| `pipe.m4a` | [Bosun's Whistle by RaspberryTickle](<a href="https://freesound.org/people/RaspberryTickle/sounds/232150/" rel="noopener noreferrer">https://freesound.org/people/RaspberryTickle/sounds/232150/</a>) | CC0 1.0 |
-
-Processing (`tools/sfx_fetch.py` downloads and checks the licence, `tools/make_sfx.py` builds the set): mono, 44.1 kHz, trimmed; loops made seamless with an
-equal-power crossfade of the tail into the head; footsteps / ladder rungs cut into sprites at the detected onsets (the
-offsets are in `src/sfx_manifest.json`); loudness matched; AAC 48–64 kb/s in `.m4a` (Safari, Chrome, Firefox), each with an Opus
-twin `.ogg` (same name, 40–48 kb/s, same length and sprite offsets) used only where AAC does not decode (e.g. Chromium builds
-without proprietary codecs). About 1.9 MB per format in total (a browser downloads one format, and only the layers it needs: roughly 1.2 MB for a walk on deck). Files are fetched on demand the first time the sound is needed, never at boot.
-
-How they are used (`src/sfx.js`):
-- open deck: wind and sea, plus harbour gulls; interiors: ventilation hum with a short steel-room reverb; machinery
-  spaces: engine-room loop;
-- footsteps by surface: teak (main and 01 decks, accommodation ladder), steel (upper levels, passages, berthing),
-  tile (galley, sick bay, heads), grating (fire and engine rooms), one per footfall of the step-driven walk;
-- ladder rungs while climbing; a coaming thump when stepping through a weather door; the door-dog clank for dogged doors;
-- a distant crowd murmur near the surrender deck from 07:00 to 09:40.
-
-### v2: a ship at anchor in Tokyo Bay, ~09:00, overcast (`src/soundscape.js`, `src/sfx.js`)
-
-The open-deck mix now follows where you stand (ship space, +x bow, +z starboard; targets in `mixAt`, tested by `tools/sound_test.py`):
-
-| Layer | Where it is loud | Why |
-|---|---|---|
-| `amb_deck` wind and sea wash | everywhere on deck, more on the forecastle and upper levels | exposed to the weather |
-| `amb_rig` wind in rails / rigging (gusting slowly) | the bow, and the 01 / 02-level edges | open edges and the stem; the lee amidships is sheltered |
-| `amb_lap` water against the hull | the side rails, and most at the accommodation ladder at the waterline | the only place you stand almost at sea level |
-| `amb_boat` distant launches | starboard side and the gangway, comes and goes over ~40 s | liberty boats and launches ferrying guests, as in the photographs |
-| `amb_flag` flag flapping | within ~40 m of the jackstaff (stem) and the ensign (mainmast gaff) | at anchor: jack at the bow, ensign aft |
-| fan hum (`amb_vent.m4a`, low-passed to 380 Hz) | within ~9 m of a mushroom / gooseneck vent on the weather decks | muffled intake / exhaust fans |
-| `amb_gulls` | whole deck, level drifts slowly | gulls follow a ship at anchor; the recording is generic harbour gulls (species not verifiable) |
-
-One-shots on a random timer (only while the context is running, fetched shortly before first use): a far ship's horn (`horn_a/b`, 80-200 s apart),
-a passing launch (`launch`, 110-260 s apart, swells in and out over 16 s while panning across the stereo field), a far boatswain's pipe (`pipe`, 100-240 s apart; it is also the pipe for routine calls) and hull creaks (`creak`, every 16-38 s on deck, 9-24 s below), each with a small
-on-screen caption (`#sndcap`, bilingual). Footsteps: teak on the main and 01 decks, gritty non-skid (`step_nonskid`) on the 02 level and the turret tops,
-steel plate in passages, tile, gratings; ladder rungs and the door-dog clank for closed doors are unchanged. Wording of captions is descriptive only: there are no spoken 1MC lines.
-
-1MC: the standard form for announcing a flag officer's or general's arrival is "&lt;title&gt;, United States &lt;Navy|Army&gt;, arriving" after the pipe (Navy honors
-regulations; also seen in OPNAVINST 1710.12), but their arrival times that morning (before 09:00) are not the locked 09:02 of this build, and no CC0 / public-domain recording of a
-shipboard announcement has been found (the NARA ceremony films NPC-14519 / NPC-14616 are public domain; their soundtracks were not checked for a usable shipboard announcement; the 1951 NBC series
-"Now Hear This" is a radio drama, not used), so no voice is shipped; the pipe and the captions stand in.
-</pre></html>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>素材署名与许可</title><style>body{background:#15202a;color:#e8ecf0;font:14px/1.6 system-ui,sans-serif;max-width:980px;margin:0 auto;padding:18px}h1{font-size:22px}h2{font-size:16px;margin-top:26px}ul{padding-left:18px}li{margin:6px 0;overflow-wrap:anywhere}a{color:#c9b27a}</style>
+<h1>素材署名与许可</h1>
+<p>本作使用了以下作者的作品，谨此致谢。许可全文：<a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener noreferrer">CC BY 3.0</a>、<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>、<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener noreferrer">CC0 1.0</a>。</p>
+<h2>模型与动作（CC BY）</h2>
+<ul>
+<li>“Joe | Realistic Human 3D Model” by Arjun P Krishna · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/2a108401fe5547409a3ad666b9b7d6b3" rel="noopener noreferrer">https://sketchfab.com/3d-models/2a108401fe5547409a3ad666b9b7d6b3</a></li>
+<li>“100STYLE Dataset” by Ian Mason, Sebastian Starke, Taku Komura · CC BY 4.0（有改动） · <a href="https://zenodo.org/records/8127870" rel="noopener noreferrer">https://zenodo.org/records/8127870</a></li>
+<li>“Fountain pen” by Poly by Google · CC BY 3.0（有改动） · <a href="https://poly.pizza/m/0nyBBKNmXnr" rel="noopener noreferrer">https://poly.pizza/m/0nyBBKNmXnr</a></li>
+<li>“Typewriter” by jeremy · CC BY 3.0（有改动） · <a href="https://poly.pizza/m/0lfEqzVkp8a" rel="noopener noreferrer">https://poly.pizza/m/0lfEqzVkp8a</a></li>
+<li>“Navy Chair Emeco 1006” by Cyril Demetrius (oyez) · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/navy-chair-emeco-1006-cc17b6d209ff408e8459442660747293" rel="noopener noreferrer">https://sketchfab.com/3d-models/navy-chair-emeco-1006-cc17b6d209ff408e8459442660747293</a></li>
+<li>“Steelcase Tanker Desk” by galina3d (lena-wachs) · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/steelcase-tanker-desk-99877819505c44a4b7e2b72a61f68b34" rel="noopener noreferrer">https://sketchfab.com/3d-models/steelcase-tanker-desk-99877819505c44a4b7e2b72a61f68b34</a></li>
+<li>“Burlap Sack” by Clockwork Creations · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/burlap-sack-e3b01fcc08e745758e65b1a997d52bf2" rel="noopener noreferrer">https://sketchfab.com/3d-models/burlap-sack-e3b01fcc08e745758e65b1a997d52bf2</a></li>
+<li>“Underwood Typewriter Vintage Free Raw Scan” by Jordan F · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/underwood-typewriter-vintage-free-raw-scan-4c5e323a09e44c2f909a04c64c0c2cca" rel="noopener noreferrer">https://sketchfab.com/3d-models/underwood-typewriter-vintage-free-raw-scan-4c5e323a09e44c2f909a04c64c0c2cca</a></li>
+<li>“Lowpoly Tools - Free Download” by Loïc Norgeot · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/lowpoly-tools-free-download-e60923b56a3849bf8f74fa51f6c849f8" rel="noopener noreferrer">https://sketchfab.com/3d-models/lowpoly-tools-free-download-e60923b56a3849bf8f74fa51f6c849f8</a></li>
+<li>“Pipe Wrench” by Francesco Coldesina · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/pipe-wrench-bed49123b1f741d5a9ac0fd72deacfd6" rel="noopener noreferrer">https://sketchfab.com/3d-models/pipe-wrench-bed49123b1f741d5a9ac0fd72deacfd6</a></li>
+<li>“Ball Peen Hammer PBR” by artssionate · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/ball-peen-hammer-pbr-9f79f47d9b664f238bd7eac5781a5ed0" rel="noopener noreferrer">https://sketchfab.com/3d-models/ball-peen-hammer-pbr-9f79f47d9b664f238bd7eac5781a5ed0</a></li>
+<li>“Low-Poly M1903a1 Springfield” by TastyTony · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/low-poly-m1903a1-springfield-0052cbffd7ab419a831e090086532763" rel="noopener noreferrer">https://sketchfab.com/3d-models/low-poly-m1903a1-springfield-0052cbffd7ab419a831e090086532763</a></li>
+<li>“Low-Poly M1911” by TastyTony · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/117f542d21954ae0a59afaedadcff338" rel="noopener noreferrer">https://sketchfab.com/3d-models/117f542d21954ae0a59afaedadcff338</a></li>
+<li>“Low-Poly M1 Garand” by TastyTony · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/30724a9a60bd4e1da53f40f4b06ea07e" rel="noopener noreferrer">https://sketchfab.com/3d-models/30724a9a60bd4e1da53f40f4b06ea07e</a></li>
+<li>“Lamb in carcass” by carlos.moreno.g · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/lamb-in-carcass-adb2a798b502428d8cbe3a092b23aa74" rel="noopener noreferrer">https://sketchfab.com/3d-models/lamb-in-carcass-adb2a798b502428d8cbe3a092b23aa74</a></li>
+<li>“Whole Hanging Lamb Carcass Low Poly 3D Model” by hkg3t40 · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/whole-hanging-lamb-carcass-low-poly-3d-model-b25e4f72606a4b1a9e8b966147619d59" rel="noopener noreferrer">https://sketchfab.com/3d-models/whole-hanging-lamb-carcass-low-poly-3d-model-b25e4f72606a4b1a9e8b966147619d59</a></li>
+<li>“Brick Bread [Photogrammetry]” by hoxsvl · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/brick-bread-photogrammetry-c8afcf1283e540e7ab952cfd544c9193" rel="noopener noreferrer">https://sketchfab.com/3d-models/brick-bread-photogrammetry-c8afcf1283e540e7ab952cfd544c9193</a></li>
+<li>“Russet Potato” by Meerschaum Digital (meerschaumdigital) · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/russet-potato-de02148574c5434e80187d35378d1b8a" rel="noopener noreferrer">https://sketchfab.com/3d-models/russet-potato-de02148574c5434e80187d35378d1b8a</a></li>
+<li>“Cabbage” by Meerschaum Digital · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b" rel="noopener noreferrer">https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b</a></li>
+<li>“Carrot” by Meerschaum Digital · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/carrot-4cfcef5d26834657a0e1204d2ff32523" rel="noopener noreferrer">https://sketchfab.com/3d-models/carrot-4cfcef5d26834657a0e1204d2ff32523</a></li>
+<li>“Onion 03 - Photogrammetry 3D Scan” by ScanWOW.com (scanwow) · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/onion-03-photogrammetry-3d-scan-bffe9a08c111477b849998fb9fd608c5" rel="noopener noreferrer">https://sketchfab.com/3d-models/onion-03-photogrammetry-3d-scan-bffe9a08c111477b849998fb9fd608c5</a></li>
+<li>“Old burlap bag photo scan” by Teilor Andersen (teilorandersen) · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/old-burlap-bag-photo-scan-d52b9c947f994d528e872f71a1cabba1" rel="noopener noreferrer">https://sketchfab.com/3d-models/old-burlap-bag-photo-scan-d52b9c947f994d528e872f71a1cabba1</a></li>
+<li>“Industrial Lathe” by 9PLOWJ91 · CC BY 4.0（有改动） · <a href="https://sketchfab.com/3d-models/eb9675abf3594d17b9a3d3729844c3c1" rel="noopener noreferrer">https://sketchfab.com/3d-models/eb9675abf3594d17b9a3d3729844c3c1</a></li>
+</ul>
+<h2>模型、动作与贴图（CC0 公共领域，或可自由使用）</h2>
+<ul>
+<li>“Universal Animation Library (Standard)” by Quaternius · CC0 1.0 · <a href="https://opengameart.org/content/universal-animation-library" rel="noopener noreferrer">https://opengameart.org/content/universal-animation-library</a></li>
+<li>“Painted Metal 012” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/PaintedMetal012" rel="noopener noreferrer">https://ambientcg.com/a/PaintedMetal012</a></li>
+<li>“Painted Metal 007” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/PaintedMetal007" rel="noopener noreferrer">https://ambientcg.com/a/PaintedMetal007</a></li>
+<li>“Ink pen” by scaranto · CC0 1.0 · <a href="https://poly.pizza/m/mvIEvKJnmZ" rel="noopener noreferrer">https://poly.pizza/m/mvIEvKJnmZ</a></li>
+<li>“Book” by Quaternius · CC0 1.0 · <a href="https://poly.pizza/m/LC0w7VI75u" rel="noopener noreferrer">https://poly.pizza/m/LC0w7VI75u</a></li>
+<li>“Books” by CreativeTrio · CC0 1.0 · <a href="https://poly.pizza/m/dxt7dETAy9" rel="noopener noreferrer">https://poly.pizza/m/dxt7dETAy9</a></li>
+<li>“Desk Fan” by CreativeTrio · CC0 1.0 · <a href="https://poly.pizza/m/OlTLyyXoXY" rel="noopener noreferrer">https://poly.pizza/m/OlTLyyXoXY</a></li>
+<li>“Fabric 032” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Fabric032" rel="noopener noreferrer">https://ambientcg.com/a/Fabric032</a></li>
+<li>“Fabric 031” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Fabric031" rel="noopener noreferrer">https://ambientcg.com/a/Fabric031</a></li>
+<li>“Leather 030” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Leather030" rel="noopener noreferrer">https://ambientcg.com/a/Leather030</a></li>
+<li>“Carpet 012” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Carpet012" rel="noopener noreferrer">https://ambientcg.com/a/Carpet012</a></li>
+<li>“Painted Metal 002” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/PaintedMetal002" rel="noopener noreferrer">https://ambientcg.com/a/PaintedMetal002</a></li>
+<li>“Wood 049” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Wood049" rel="noopener noreferrer">https://ambientcg.com/a/Wood049</a></li>
+<li>“Dining Chair 02” by James Ray Cock / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/dining_chair_02" rel="noopener noreferrer">https://polyhaven.com/a/dining_chair_02</a></li>
+<li>“Metal Office Desk” by Ulan Cabanilla / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/metal_office_desk" rel="noopener noreferrer">https://polyhaven.com/a/metal_office_desk</a></li>
+<li>“Small Wooden Table 01” by Ulan Cabanilla / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/small_wooden_table_01" rel="noopener noreferrer">https://polyhaven.com/a/small_wooden_table_01</a></li>
+<li>“Book Encyclopedia Set 01” by John Malcolm / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/book_encyclopedia_set_01" rel="noopener noreferrer">https://polyhaven.com/a/book_encyclopedia_set_01</a></li>
+<li>“wooden bookshelf worn” by Ulan Cabanilla / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/wooden_bookshelf_worn" rel="noopener noreferrer">https://polyhaven.com/a/wooden_bookshelf_worn</a></li>
+<li>“Fabric 034” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Fabric034" rel="noopener noreferrer">https://ambientcg.com/a/Fabric034</a></li>
+<li>“Metal009” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Metal009" rel="noopener noreferrer">https://ambientcg.com/a/Metal009</a></li>
+<li>“Wall Clock” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/wall_clock" rel="noopener noreferrer">https://polyhaven.com/a/wall_clock</a></li>
+<li>“Duffel Bag” by accidentallyc · CC0 1.0 · <a href="https://poly.pizza/m/rysPhwuIP4" rel="noopener noreferrer">https://poly.pizza/m/rysPhwuIP4</a></li>
+<li>“Metal Trash Can” by GurJas Studios / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/metal_trash_can" rel="noopener noreferrer">https://polyhaven.com/a/metal_trash_can</a></li>
+<li>“plywood” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/plywood" rel="noopener noreferrer">https://polyhaven.com/a/plywood</a></li>
+<li>“hessian_380” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/hessian_380" rel="noopener noreferrer">https://polyhaven.com/a/hessian_380</a></li>
+<li>“green_metal_rust” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/green_metal_rust" rel="noopener noreferrer">https://polyhaven.com/a/green_metal_rust</a></li>
+<li>“metal_plate_02” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/metal_plate_02" rel="noopener noreferrer">https://polyhaven.com/a/metal_plate_02</a></li>
+<li>“rust_coarse_01” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/rust_coarse_01" rel="noopener noreferrer">https://polyhaven.com/a/rust_coarse_01</a></li>
+<li>“blue_metal_plate” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/blue_metal_plate" rel="noopener noreferrer">https://polyhaven.com/a/blue_metal_plate</a></li>
+<li>“teak_veneer” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/teak_veneer" rel="noopener noreferrer">https://polyhaven.com/a/teak_veneer</a></li>
+<li>“concrete_floor_painted” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/concrete_floor_painted" rel="noopener noreferrer">https://polyhaven.com/a/concrete_floor_painted</a></li>
+<li>“linoleum_brown” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/linoleum_brown" rel="noopener noreferrer">https://polyhaven.com/a/linoleum_brown</a></li>
+<li>“kloofendal_overcast_puresky” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/kloofendal_overcast_puresky" rel="noopener noreferrer">https://polyhaven.com/a/kloofendal_overcast_puresky</a></li>
+<li>“qwantani_dusk_2_puresky” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/qwantani_dusk_2_puresky" rel="noopener noreferrer">https://polyhaven.com/a/qwantani_dusk_2_puresky</a></li>
+<li>“qwantani_night_puresky” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/qwantani_night_puresky" rel="noopener noreferrer">https://polyhaven.com/a/qwantani_night_puresky</a></li>
+<li>“Fabric 061” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Fabric061" rel="noopener noreferrer">https://ambientcg.com/a/Fabric061</a></li>
+<li>“Rope 001” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Rope001" rel="noopener noreferrer">https://ambientcg.com/a/Rope001</a></li>
+<li>“Cork 002” by ambientCG (Lennart Demes) · CC0 1.0 · <a href="https://ambientcg.com/a/Cork002" rel="noopener noreferrer">https://ambientcg.com/a/Cork002</a></li>
+<li>“MakeHuman system assets” by MakeHuman Community · CC0 1.0 · <a href="http://www.makehumancommunity.org/" rel="noopener noreferrer">http://www.makehumancommunity.org/</a></li>
+<li>“CMU Graphics Lab Motion Capture Database” by Carnegie Mellon University (created with funding from NSF EIA-0196217) · 可自由使用 · <a href="http://mocap.cs.cmu.edu/" rel="noopener noreferrer">http://mocap.cs.cmu.edu/</a></li>
+<li>“cement_bag” by Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/cement_bag" rel="noopener noreferrer">https://polyhaven.com/a/cement_bag</a></li>
+<li>“Hand Truck” by Mutanzom3D / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/hand_truck" rel="noopener noreferrer">https://polyhaven.com/a/hand_truck</a></li>
+<li>“Drill Press 01” by Viktor / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/drill_press_01" rel="noopener noreferrer">https://polyhaven.com/a/drill_press_01</a></li>
+<li>“Bench Vice 01” by Yann Kervran, Antanas Kep / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/bench_vice_01" rel="noopener noreferrer">https://polyhaven.com/a/bench_vice_01</a></li>
+<li>“Metal Toolbox” by Mateusz Sadek / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/metal_toolbox" rel="noopener noreferrer">https://polyhaven.com/a/metal_toolbox</a></li>
+<li>“Pipe Wrench” by Will Evarts / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/pipe_wrench" rel="noopener noreferrer">https://polyhaven.com/a/pipe_wrench</a></li>
+<li>“Hand Plane No4” by Satyaki Mandal / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/hand_plane_no4" rel="noopener noreferrer">https://polyhaven.com/a/hand_plane_no4</a></li>
+<li>“Rusted Hacksaw” by Dabou Master / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/rusted_hacksaw" rel="noopener noreferrer">https://polyhaven.com/a/rusted_hacksaw</a></li>
+<li>“Small Oil Can 01” by Raven van de Werken / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/small_oil_can_01" rel="noopener noreferrer">https://polyhaven.com/a/small_oil_can_01</a></li>
+<li>“Vintage Hand Drill” by Yann Kervran, Benjamin McDonnell / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/vintage_hand_drill" rel="noopener noreferrer">https://polyhaven.com/a/vintage_hand_drill</a></li>
+<li>“Life Jacket” by PierreB3D / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/life_jacket" rel="noopener noreferrer">https://polyhaven.com/a/life_jacket</a></li>
+<li>“Barber Shop Chair 01” by Fernando Quinn / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/BarberShopChair_01" rel="noopener noreferrer">https://polyhaven.com/a/BarberShopChair_01</a></li>
+<li>“Cardboard Box 01” by Rahul Chaudhary / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/cardboard_box_01" rel="noopener noreferrer">https://polyhaven.com/a/cardboard_box_01</a></li>
+<li>“Can Rusted” by Rahul Chaudhary / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/can_rusted" rel="noopener noreferrer">https://polyhaven.com/a/can_rusted</a></li>
+<li>“Oil Tin” by Niklas / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/oil_tin" rel="noopener noreferrer">https://polyhaven.com/a/oil_tin</a></li>
+<li>“Old Military Crate” by Jack Mavar / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/old_military_crate" rel="noopener noreferrer">https://polyhaven.com/a/old_military_crate</a></li>
+<li>“Vintage Suitcase” by Maximilian Schuster / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/vintage_suitcase" rel="noopener noreferrer">https://polyhaven.com/a/vintage_suitcase</a></li>
+<li>“Wooden Crate 02” by James Ray Cock, Jurita Burger / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/wooden_crate_02" rel="noopener noreferrer">https://polyhaven.com/a/wooden_crate_02</a></li>
+<li>“Wooden Broom” by Balen / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/wooden_broom" rel="noopener noreferrer">https://polyhaven.com/a/wooden_broom</a></li>
+<li>“Portable Welding Cart” by Georgii Gorbunov / Poly Haven · CC0 1.0 · <a href="https://polyhaven.com/a/portable_welding_cart" rel="noopener noreferrer">https://polyhaven.com/a/portable_welding_cart</a></li>
+</ul>
+<h2>声音</h2>
+<ul>
+<li>“waves and wind.mp3” by soundmary · CC0 1.0 · <a href="https://freesound.org/people/soundmary/sounds/196638/" rel="noopener noreferrer">https://freesound.org/people/soundmary/sounds/196638/</a></li>
+<li>“harbour, seagulls-48k.wav” by Further_Roman · CC0 1.0 · <a href="https://freesound.org/people/Further_Roman/sounds/208074/" rel="noopener noreferrer">https://freesound.org/people/Further_Roman/sounds/208074/</a></li>
+<li>“low_machine_hum.wav” by Foxicity · CC0 1.0 · <a href="https://freesound.org/people/Foxicity/sounds/587617/" rel="noopener noreferrer">https://freesound.org/people/Foxicity/sounds/587617/</a></li>
+<li>“ferry engine room2.wav” by mrmayo · CC0 1.0 · <a href="https://freesound.org/people/mrmayo/sounds/74915/" rel="noopener noreferrer">https://freesound.org/people/mrmayo/sounds/74915/</a></li>
+<li>“Footsteps - Wood Deck, Sneakers.WAV” by PMarcy · CC0 1.0 · <a href="https://freesound.org/people/PMarcy/sounds/399309/" rel="noopener noreferrer">https://freesound.org/people/PMarcy/sounds/399309/</a></li>
+<li>“FOLEY_Footsteps_Metal_001.wav” by conleec · CC0 1.0 · <a href="https://freesound.org/people/conleec/sounds/148462/" rel="noopener noreferrer">https://freesound.org/people/conleec/sounds/148462/</a></li>
+<li>“Metal Grate Running” by Oilcan03 · CC0 1.0 · <a href="https://freesound.org/people/Oilcan03/sounds/786977/" rel="noopener noreferrer">https://freesound.org/people/Oilcan03/sounds/786977/</a></li>
+<li>“Footsteps on Tiles.wav” by RutgerMuller · CC0 1.0 · <a href="https://freesound.org/people/RutgerMuller/sounds/50725/" rel="noopener noreferrer">https://freesound.org/people/RutgerMuller/sounds/50725/</a></li>
+<li>“Heavy steal door closing and locking.WAV” by Sandermotions · CC0 1.0 · <a href="https://freesound.org/people/Sandermotions/sounds/275441/" rel="noopener noreferrer">https://freesound.org/people/Sandermotions/sounds/275441/</a></li>
+<li>“Metal Staircase Steps” by Arcorias · CC0 1.0 · <a href="https://freesound.org/people/Arcorias/sounds/770804/" rel="noopener noreferrer">https://freesound.org/people/Arcorias/sounds/770804/</a></li>
+<li>“geroezemoes.wav” by gecop · CC0 1.0 · <a href="https://freesound.org/people/gecop/sounds/640254/" rel="noopener noreferrer">https://freesound.org/people/gecop/sounds/640254/</a></li>
+<li>“Storm wind whistling through harbour boat masts.wav” by dangale · CC0 1.0 · <a href="https://freesound.org/people/dangale/sounds/463373/" rel="noopener noreferrer">https://freesound.org/people/dangale/sounds/463373/</a></li>
+<li>“boat knocks fiberglass water laps on hull.flac” by kyles · CC0 1.0 · <a href="https://freesound.org/people/kyles/sounds/637206/" rel="noopener noreferrer">https://freesound.org/people/kyles/sounds/637206/</a></li>
+<li>“120722 Motorboat, pass bys, distant, waves on dock, lake cottage, waterskiing.mp3” by TRP · CC0 1.0 · <a href="https://freesound.org/people/TRP/sounds/616532/" rel="noopener noreferrer">https://freesound.org/people/TRP/sounds/616532/</a></li>
+<li>“180219 Flag flapping in wind, noisy BAHAMAS.flac” by TRP · CC0 1.0 · <a href="https://freesound.org/people/TRP/sounds/572258/" rel="noopener noreferrer">https://freesound.org/people/TRP/sounds/572258/</a></li>
+<li>“Footsteps on concrete” by florianreichelt · CC0 1.0 · <a href="https://freesound.org/people/florianreichelt/sounds/459964/" rel="noopener noreferrer">https://freesound.org/people/florianreichelt/sounds/459964/</a></li>
+<li>“ship_creak.mp3” by Walter_Odington · CC0 1.0 · <a href="https://freesound.org/people/Walter_Odington/sounds/31574/" rel="noopener noreferrer">https://freesound.org/people/Walter_Odington/sounds/31574/</a></li>
+<li>“Ship Horn Distant.wav” by oddbro2020 · CC0 1.0 · <a href="https://freesound.org/people/oddbro2020/sounds/541608/" rel="noopener noreferrer">https://freesound.org/people/oddbro2020/sounds/541608/</a></li>
+<li>“ship horn.wav” by monotraum · CC0 1.0 · <a href="https://freesound.org/people/monotraum/sounds/208714/" rel="noopener noreferrer">https://freesound.org/people/monotraum/sounds/208714/</a></li>
+<li>“Bosun's Whistle” by RaspberryTickle · CC0 1.0 · <a href="https://freesound.org/people/RaspberryTickle/sounds/232150/" rel="noopener noreferrer">https://freesound.org/people/RaspberryTickle/sounds/232150/</a></li>
+</ul>
+</html>
